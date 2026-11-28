@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2862ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>অটো প্রোডাক্ট ভিডিও</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#14213d;--muted:#5b6785;--line:#dde3f0;--accent:#2862ff;--accent-text:#fff;--ok:#12805c;--bad:#c62828;--warn:#9a6700}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9aa7b8;--line:#2a3340;--accent:#4f8bff;--accent-text:#06122e;--ok:#3fb68b;--bad:#ff6b6b;--warn:#e3b341}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",sans-serif;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:520px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}
+h1{font-size:20px;margin:0}
+.ver{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer}
+.primary{width:100%;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:17px;margin-top:16px}
+.primary:disabled{opacity:.55}
+.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);padding:8px 12px;font-size:14px}
+details summary{cursor:pointer;color:var(--accent);padding:6px 0}
+.msg{margin-top:10px;font-size:14px;min-height:20px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.run{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.run:first-child{border-top:0}
+.run .t{font-size:14px;word-break:break-all}
+.run .s{font-size:13px;color:var(--muted)}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+a{color:var(--accent)}
+small{color:var(--muted)}
+ol{padding-left:20px;margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<header><h1>🎬 অটো প্রোডাক্ট ভিডিও</h1><span class="ver">অ্যাপ ২.০</span></header>
+
+<section class="card" id="setup">
+  <details id="setupBox">
+    <summary id="setupTitle">⚙️ একবারের সেটিং</summary>
+    <label for="owner">GitHub ইউজারনেম</label>
+    <input id="owner" autocapitalize="off" autocomplete="off" placeholder="যেমন: rasel123">
+    <label for="repo">রিপোজিটরির নাম</label>
+    <input id="repo" autocapitalize="off" autocomplete="off" value="auto-video">
+    <label for="token">টোকেন (শুধু এই ফোনে থাকবে)</label>
+    <input id="token" type="password" autocapitalize="off" autocomplete="off" placeholder="github_pat_...">
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" id="saveBtn">সেভ ও পরীক্ষা</button>
+      <button class="ghost" id="clearBtn">মুছে ফেলো</button>
+    </div>
+    <div class="msg" id="setupMsg"></div>
+    <details style="margin-top:8px"><summary>টোকেন কীভাবে বানাব?</summary>
+      <ol>
+        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+        <li>Repository access: <b>Only select repositories</b> → শুধু <b>auto-video</b></li>
+        <li>Permissions → <b>Actions: Read and write</b> (Metadata: Read-only নিজে থেকেই থাকে)</li>
+        <li>Generate করে কপি করুন, উপরের ঘরে বসান। টোকেন কাউকে পাঠাবেন না।</li>
+      </ol>
+    </details>
+  </details>
+</section>
+
+<section class="card">
+  <label for="url">প্রোডাক্টের লিংক (আপনার নিজের স্টোর)</label>
+  <input id="url" type="url" inputmode="url" autocapitalize="off" placeholder="https://shobipai.com/products/...">
+  <label for="name">প্রোডাক্টের নাম (না দিলেও চলবে)</label>
+  <input id="name" placeholder="যেমন: লুমিনাস ঘড়ি">
+  <div class="row">
+    <div><label for="voice">ভয়েস</label>
+      <select id="voice"><option value="female">নারী</option><option value="male">পুরুষ</option></select></div>
+    <div><label for="style">স্টাইল</label>
+      <select id="style"><option value="motion">মোশন গ্রাফিক্স</option><option value="classic">ক্লাসিক</option></select></div>
+  </div>
+  <details>
+    <summary>আরও অপশন (সাধারণত লাগবে না)</summary>
+    <div class="row">
+      <div><label for="music">মিউজিক</label>
+        <select id="music"><option value="auto">অটো</option><option value="tech">টেক</option><option value="energetic">এনার্জেটিক</option><option value="warm">উষ্ণ</option><option value="premium">প্রিমিয়াম</option><option value="playful">মজার</option><option value="off">বন্ধ</option></select></div>
+      <div><label for="character">ক্যারেক্টার</label>
+        <select id="character"><option value="auto">অটো</option><option value="male">ছেলে</option><option value="female">মেয়ে</option><option value="neutral">নিরপেক্ষ</option><option value="off">বন্ধ</option></select></div>
+    </div>
+    <label for="theme">রঙের থিম</label>
+    <select id="theme"><option value="auto">অটো</option><option value="frost">ফ্রস্ট (হালকা নীল)</option><option value="gold">গোল্ড (গাঢ়)</option><option value="vivid">ভিভিড (রঙিন)</option><option value="warm">উষ্ণ (কমলা)</option></select>
+  </details>
+  <button class="primary" id="go">ভিডিও বানাও</button>
+  <div class="msg" id="goMsg"></div>
+</section>
+
+<section class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b>সাম্প্রতিক ভিডিও</b><button class="ghost" id="refresh">রিফ্রেশ</button>
+  </div>
+  <div id="runs"><small>এখনো কিছু নেই।</small></div>
+  <small>তৈরি হতে সাধারণত ২–৫ মিনিট লাগে। শেষ হলে ভিডিও আপনার Google Drive-এ (সেট করা থাকলে) যাবে, না হলে "খুলুন" চেপে নিচে Artifacts থেকে নামান।</small>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const API = window.GH_API || "https://api.github.com";
+const WORKFLOW = "make-video.yml";
+let timer = null;
+
+function cfg(){ return store.get("cfg", {}); }
+function ready(){ const c = cfg(); return c.owner && c.repo && c.token; }
+async function gh(path, opts = {}){
+  const c = cfg();
+  const r = await fetch(API + path, Object.assign({}, opts, {
+    headers: Object.assign({
+      "Authorization": "Bearer " + c.token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, opts.headers || {})
+  }));
+  return r;
+}
+function msg(el, text, cls){ el.textContent = text; el.className = "msg " + (cls || ""); }
+function errText(r, body){
+  if (r.status === 401) return "টোকেন ঠিক নেই বা মেয়াদ শেষ। নতুন টোকেন বানান।";
+  if (r.status === 403) return "অনুমতি নেই। টোকেনে Actions: Read and write দিয়েছেন কি?";
+  if (r.status === 404) return "রিপোজিটরি বা ওয়ার্কফ্লো পাওয়া যায়নি। ইউজারনেম, রিপোর নাম আর make-video.yml ফাইল দেখুন।";
+  if (r.status === 422) return "ওয়ার্কফ্লোতে নতুন অপশনগুলো এখনো যোগ হয়নি। v2.0 এর make-video.yml টা GitHub-এ বসান।";
+  return "ত্রুটি " + r.status + (body && body.message ? ": " + body.message : "");
+}
+
+function loadForm(){
+  const c = cfg();
+  $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = c.token || "";
+  const o = store.get("opts", {});
+  ["voice","style","music","character","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
+  $("setupBox").open = !ready();
+  $("setupTitle").textContent = ready() ? "⚙️ সেটিং (করা আছে ✓)" : "⚙️ একবারের সেটিং";
+}
+
+$("saveBtn").onclick = async () => {
+  const c = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() };
+  if (!c.owner || !c.repo || !c.token) return msg($("setupMsg"), "তিনটা ঘরই পূরণ করুন।", "bad");
+  store.set("cfg", c);
+  msg($("setupMsg"), "পরীক্ষা করছি…");
+  try {
+    const r = await gh(`/repos/${c.owner}/${c.repo}`);
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) return msg($("setupMsg"), errText(r, b), "bad");
+    const w = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}`);
+    if (!w.ok) return msg($("setupMsg"), errText(w, {}), "bad");
+    store.set("branch", b.default_branch || "main");
+    msg($("setupMsg"), "সংযোগ ঠিক আছে ✓" + (b.private ? " (রিপো প্রাইভেট, ভালো)" : " (সতর্কতা: রিপো পাবলিক)"), b.private ? "ok" : "warn");
+    $("setupTitle").textContent = "⚙️ সেটিং (করা আছে ✓)";
+    setTimeout(() => { $("setupBox").open = false; }, 1200);
+    refresh();
+  } catch(e){ msg($("setupMsg"), "ইন্টারনেট বা নেটওয়ার্ক সমস্যা।", "bad"); }
+};
+$("clearBtn").onclick = () => { store.del("cfg"); store.del("history"); loadForm(); $("runs").innerHTML = "<small>এখনো কিছু নেই।</small>"; msg($("setupMsg"), "মুছে ফেলা হয়েছে।", "ok"); };
+
+function slug(u){
+  return u.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 60).replace(/^-+|-+$/g, "") || "product";
+}
+
+$("go").onclick = async () => {
+  if (!ready()) { $("setupBox").open = true; return msg($("goMsg"), "আগে উপরের সেটিং করুন।", "bad"); }
+  const url = $("url").value.trim();
+  if (!/^https?:\/\/\S+$/i.test(url)) return msg($("goMsg"), "সঠিক প্রোডাক্ট লিংক দিন (https:// দিয়ে শুরু)।", "bad");
+  const opts = {}; ["voice","style","music","character","theme"].forEach(k => opts[k] = $(k).value);
+  store.set("opts", opts);
+  const inputs = Object.assign({ job: slug(url), product_url: url, product_name: $("name").value.trim() }, opts);
+  $("go").disabled = true; msg($("goMsg"), "পাঠাচ্ছি…");
+  try {
+    const c = cfg();
+    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: store.get("branch", "main"), inputs })
+    });
+    if (r.status === 204) {
+      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now() }); store.set("history", h.slice(0, 30));
+      msg($("goMsg"), "কাজ শুরু হয়েছে ✓ নিচে অবস্থা দেখুন।", "ok");
+      $("url").value = ""; $("name").value = "";
+      setTimeout(refresh, 4000);
+    } else {
+      const b = await r.json().catch(() => ({}));
+      msg($("goMsg"), errText(r, b), "bad");
+    }
+  } catch(e){ msg($("goMsg"), "ইন্টারনেট বা নেটওয়ার্ক সমস্যা।", "bad"); }
+  $("go").disabled = false;
+};
+
+function label(run){
+  if (run.status === "completed") {
+    if (run.conclusion === "success") return ["তৈরি ✓", "ok"];
+    if (run.conclusion === "cancelled") return ["বাতিল", "warn"];
+    return ["ব্যর্থ", "bad"];
+  }
+  if (run.status === "in_progress") return ["তৈরি হচ্ছে…", "warn"];
+  return ["লাইনে", "warn"];
+}
+function ago(iso){
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m < 1) return "এইমাত্র"; if (m < 60) return m + " মিনিট আগে";
+  const h = Math.round(m / 60); return h < 24 ? h + " ঘণ্টা আগে" : Math.round(h / 24) + " দিন আগে";
+}
+async function refresh(){
+  if (!ready()) return;
+  const c = cfg();
+  try {
+    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/runs?per_page=8`);
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok) { $("runs").innerHTML = ""; const d = document.createElement("div"); d.className = "msg bad"; d.textContent = errText(r, b); $("runs").appendChild(d); return; }
+    const hist = store.get("history", []);
+    const box = $("runs"); box.innerHTML = "";
+    if (!b.workflow_runs || !b.workflow_runs.length) { box.innerHTML = "<small>এখনো কিছু নেই।</small>"; }
+    let active = false;
+    (b.workflow_runs || []).forEach(run => {
+      const t0 = new Date(run.created_at).getTime();
+      const h = hist.find(x => t0 >= x.t - 120000 && t0 <= x.t + 300000);
+      const [txt, cls] = label(run);
+      if (run.status !== "completed") active = true;
+      const row = document.createElement("div"); row.className = "run";
+      const left = document.createElement("div");
+      const t = document.createElement("div"); t.className = "t"; t.textContent = h ? (h.name || h.url.replace(/^https?:\/\//, "")) : "ভিডিও #" + run.run_number;
+      const s = document.createElement("div"); s.className = "s"; s.textContent = ago(run.created_at);
+      left.append(t, s);
+      const right = document.createElement("div"); right.style.textAlign = "right";
+      const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = txt;
+      const a = document.createElement("a"); a.href = run.html_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "খুলুন"; a.style.display = "block"; a.style.marginTop = "4px"; a.style.fontSize = "14px";
+      right.append(p, a);
+      row.append(left, right); box.appendChild(row);
+    });
+    clearTimeout(timer);
+    if (active) timer = setTimeout(refresh, 12000);
+  } catch(e){ /* offline: keep what is shown */ }
+}
+$("refresh").onclick = refresh;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+loadForm(); refresh();
+</script>
+</body>
+</html>
