@@ -37,11 +37,18 @@ details summary{cursor:pointer;color:var(--accent);padding:6px 0}
 a{color:var(--accent)}
 small{color:var(--muted)}
 ol{padding-left:20px;margin:6px 0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s}
+.step{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--warn);margin-top:6px}
+.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--muted)}
+.score{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:6px 0}
+.score select{width:auto}
 </style>
 </head>
 <body>
 <main>
-<header><h1>🎬 অটো প্রোডাক্ট ভিডিও</h1><span class="ver">অ্যাপ ২.০</span></header>
+<header><h1>🎬 অটো প্রোডাক্ট ভিডিও</h1><span class="ver">অ্যাপ ২.১</span></header>
 
 <section class="card" id="setup">
   <details id="setupBox">
@@ -74,11 +81,13 @@ ol{padding-left:20px;margin:6px 0}
   <label for="name">প্রোডাক্টের নাম (না দিলেও চলবে)</label>
   <input id="name" placeholder="যেমন: লুমিনাস ঘড়ি">
   <div class="row">
+    <div><label for="mode">ভিডিওর ধরন</label>
+      <select id="mode"><option value="content">কনটেন্ট (মজা/এনগেজমেন্ট)</option><option value="ad">বিজ্ঞাপন (বিক্রির জন্য)</option></select></div>
     <div><label for="voice">ভয়েস</label>
       <select id="voice"><option value="female">নারী</option><option value="male">পুরুষ</option></select></div>
-    <div><label for="style">স্টাইল</label>
-      <select id="style"><option value="motion">মোশন গ্রাফিক্স</option><option value="classic">ক্লাসিক</option></select></div>
   </div>
+  <div id="typeBox"><label for="type">কনটেন্টের ঢং</label>
+    <select id="type"><option value="rotate">অ্যাপ ঘুরিয়ে বাছুক (সুপারিশ)</option><option value="auto">এআই প্রোডাক্ট দেখে বাছুক</option><option value="funny">মজার স্কিট</option><option value="compare">তুলনা</option><option value="curious">কৌতূহল</option><option value="fact">অবাক-করা তথ্য</option><option value="tip">কাজের টিপস</option></select></div>
   <details>
     <summary>আরও অপশন (সাধারণত লাগবে না)</summary>
     <div class="row">
@@ -87,11 +96,25 @@ ol{padding-left:20px;margin:6px 0}
       <div><label for="character">ক্যারেক্টার</label>
         <select id="character"><option value="auto">অটো</option><option value="male">ছেলে</option><option value="female">মেয়ে</option><option value="neutral">নিরপেক্ষ</option><option value="off">বন্ধ</option></select></div>
     </div>
+    <div class="row">
+      <div><label for="style">স্টাইল</label>
+        <select id="style"><option value="motion">মোশন গ্রাফিক্স</option><option value="classic">ক্লাসিক</option></select></div>
+      <div><label for="engine">ভয়েস ইঞ্জিন</label>
+        <select id="engine"><option value="gemini">জেমিনি (আবেগসহ)</option><option value="edge">মাইক্রোসফট</option></select></div>
+    </div>
     <label for="theme">রঙের থিম</label>
     <select id="theme"><option value="auto">অটো</option><option value="frost">ফ্রস্ট (হালকা নীল)</option><option value="gold">গোল্ড (গাঢ়)</option><option value="vivid">ভিভিড (রঙিন)</option><option value="warm">উষ্ণ (কমলা)</option></select>
   </details>
   <button class="primary" id="go">ভিডিও বানাও</button>
   <div class="msg" id="goMsg"></div>
+</section>
+
+<section class="card">
+  <details>
+    <summary><b>পেজের ফল জানান</b> (কোন ধরন ভালো চলল)</summary>
+    <small>সপ্তাহ শেষে ফেসবুক ইনসাইট দেখে বলুন। "ঘুরিয়ে বাছুক" অপশনে অ্যাপ ভালো-চলা ধরনগুলো বেশি বানাবে। এই তথ্য শুধু এই ফোনে থাকে।</small>
+    <div id="scores"></div>
+  </details>
 </section>
 
 <section class="card">
@@ -111,6 +134,20 @@ const store = {
 };
 const API = window.GH_API || "https://api.github.com";
 const WORKFLOW = "make-video.yml";
+const TYPES = {funny: "মজার স্কিট", compare: "তুলনা", curious: "কৌতূহল", fact: "অবাক-করা তথ্য", tip: "কাজের টিপস"};
+const STEPS = [
+  [/^0 /, "প্রস্তুতি"], [/^1 /, "ছবি ও স্ক্রিপ্ট"], [/^2 /, "ভয়েস"], [/^3 /, "দৃশ্য আঁকা"],
+  [/^4 /, "মিউজিক ও জোড়া"], [/^5 /, "ড্রাইভে জমা"], [/^6 /, "কপি রাখা"]
+];
+const HINTS = {
+  "ছবি ও স্ক্রিপ্ট": "পেজ থেকে ছবি পাওয়া যায়নি বা স্ক্রিপ্ট লেখা যায়নি। লিংকটা আপনার নিজের স্টোরের খোলা প্রোডাক্ট পেজ কি না দেখুন (মার্কেটপ্লেস বা লগইন পেজ চলে না)।",
+  "ভয়েস": "ভয়েস বানানো যায়নি। আবার চেষ্টা করুন, বা ভয়েস ইঞ্জিন \"মাইক্রোসফট\" বেছে নিন।",
+  "দৃশ্য আঁকা": "দৃশ্য আঁকতে সমস্যা হয়েছে। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",
+  "মিউজিক ও জোড়া": "ভিডিও জোড়া লাগাতে সমস্যা হয়েছে। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",
+  "প্রস্তুতি": "প্রস্তুতির ধাপে সমস্যা, সম্ভবত গিটহাবের সাময়িক ত্রুটি। একটু পরে আবার চেষ্টা করুন।"
+};
+const BAD_HOSTS = /(^|\.)(alibaba|aliexpress|1688|temu|amazon|ebay|daraz|shein)\./i;
+const jobCache = {};
 let timer = null;
 
 function cfg(){ return store.get("cfg", {}); }
@@ -135,11 +172,38 @@ function errText(r, body){
   return "ত্রুটি " + r.status + (body && body.message ? ": " + body.message : "");
 }
 
+function syncMode(){ $("typeBox").style.display = $("mode").value === "content" ? "" : "none"; }
+$("mode").onchange = syncMode;
+
+function scoresGet(){ return store.get("scores", {}); }
+function renderScores(){
+  const sc = scoresGet(), box = $("scores"); box.innerHTML = "";
+  Object.keys(TYPES).forEach(k => {
+    const row = document.createElement("div"); row.className = "score";
+    const l = document.createElement("span"); l.textContent = TYPES[k];
+    const sel = document.createElement("select");
+    [["0", "জানি না / সাধারণ"], ["2", "ভালো চলেছে"], ["-0.6", "কম চলেছে"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); });
+    sel.value = String(sc[k] || 0);
+    sel.onchange = () => { const s2 = scoresGet(); s2[k] = parseFloat(sel.value); store.set("scores", s2); };
+    row.append(l, sel); box.appendChild(row);
+  });
+}
+// pick a content type: weighted by what worked, and not the same as the last two videos
+function pickType(){
+  const sc = scoresGet(), recent = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type);
+  const keys = Object.keys(TYPES);
+  const w = keys.map(k => Math.max(0.25, 1 + (sc[k] || 0)) * (recent.includes(k) ? 0.15 : 1));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < keys.length; i++) { r -= w[i]; if (r <= 0) return keys[i]; }
+  return keys[0];
+}
+
 function loadForm(){
   const c = cfg();
   $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = c.token || "";
   const o = store.get("opts", {});
-  ["voice","style","music","character","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
+  ["mode","voice","type","style","engine","music","character","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
+  syncMode(); renderScores();
   $("setupBox").open = !ready();
   $("setupTitle").textContent = ready() ? "⚙️ সেটিং (করা আছে ✓)" : "⚙️ একবারের সেটিং";
 }
@@ -172,9 +236,21 @@ $("go").onclick = async () => {
   if (!ready()) { $("setupBox").open = true; return msg($("goMsg"), "আগে উপরের সেটিং করুন।", "bad"); }
   const url = $("url").value.trim();
   if (!/^https?:\/\/\S+$/i.test(url)) return msg($("goMsg"), "সঠিক প্রোডাক্ট লিংক দিন (https:// দিয়ে শুরু)।", "bad");
-  const opts = {}; ["voice","style","music","character","theme"].forEach(k => opts[k] = $(k).value);
+  let host = ""; try { host = new URL(url).hostname; } catch(e){}
+  if (BAD_HOSTS.test(host) && !confirm("এটা আপনার নিজের স্টোর নয়, অন্যের মার্কেটপ্লেস। অনুমতি ছাড়া ছবি ব্যবহার করবেন না, আর এসব সাইট অ্যাপ সাধারণত পড়তেও পারে না। তবুও পাঠাবেন?")) return;
+  const opts = {}; ["mode","voice","type","style","engine","music","character","theme"].forEach(k => opts[k] = $(k).value);
   store.set("opts", opts);
-  const inputs = Object.assign({ job: slug(url), product_url: url, product_name: $("name").value.trim() }, opts);
+  const mode = opts.mode;
+  let type = "";
+  if (mode === "content") type = opts.type === "rotate" ? pickType() : (opts.type === "auto" ? "" : opts.type);
+  const extra = [];
+  if (type) extra.push("type=" + type);
+  ["style","engine","music","character","theme"].forEach(k => { if (opts[k] && opts[k] !== "auto") extra.push(k + "=" + opts[k]); });
+  if (mode === "content" && !type) { /* AI chooses; ask it to avoid the last two types */
+    const rec = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type);
+    if (rec.length) extra.push("avoid=" + rec.join(","));
+  }
+  const inputs = { job: slug(url), product_url: url, product_name: $("name").value.trim(), mode: mode, voice: opts.voice, options: extra.join(" ") };
   $("go").disabled = true; msg($("goMsg"), "পাঠাচ্ছি…");
   try {
     const c = cfg();
@@ -183,8 +259,8 @@ $("go").onclick = async () => {
       body: JSON.stringify({ ref: store.get("branch", "main"), inputs })
     });
     if (r.status === 204) {
-      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now() }); store.set("history", h.slice(0, 30));
-      msg($("goMsg"), "কাজ শুরু হয়েছে ✓ নিচে অবস্থা দেখুন।", "ok");
+      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now(), type: type, mode: mode }); store.set("history", h.slice(0, 30));
+      msg($("goMsg"), "কাজ শুরু হয়েছে ✓" + (type ? " ঢং: " + TYPES[type] + "।" : "") + " নিচে অবস্থা দেখুন।", "ok");
       $("url").value = ""; $("name").value = "";
       setTimeout(refresh, 4000);
     } else {
@@ -209,6 +285,34 @@ function ago(iso){
   if (m < 1) return "এইমাত্র"; if (m < 60) return m + " মিনিট আগে";
   const h = Math.round(m / 60); return h < 24 ? h + " ঘণ্টা আগে" : Math.round(h / 24) + " দিন আগে";
 }
+function stepInfo(jobs){
+  const job = jobs && jobs[0]; if (!job) return null;
+  const steps = (job.steps || []).filter(s => /^\d /.test(s.name));
+  const groups = [];                     // merge the two "0 Setup" steps
+  steps.forEach(s => {
+    const lab = (STEPS.find(([re]) => re.test(s.name)) || [0, s.name])[1];
+    const g = groups.find(x => x.lab === lab);
+    if (g) { g.items.push(s); } else groups.push({ lab, items: [s] });
+  });
+  groups.forEach(g => {
+    g.done = g.items.every(i => i.status === "completed");
+    g.running = g.items.some(i => i.status === "in_progress");
+    g.failed = g.items.find(i => i.conclusion === "failure");
+  });
+  return groups;
+}
+async function loadJobs(run){
+  if (jobCache[run.id] && run.status === "completed") return jobCache[run.id];
+  const c = cfg();
+  try {
+    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/runs/${run.id}/jobs`);
+    if (!r.ok) return null;
+    const b = await r.json();
+    const g = stepInfo(b.jobs);
+    if (run.status === "completed") jobCache[run.id] = g;
+    return g;
+  } catch(e){ return null; }
+}
 async function refresh(){
   if (!ready()) return;
   const c = cfg();
@@ -220,7 +324,9 @@ async function refresh(){
     const box = $("runs"); box.innerHTML = "";
     if (!b.workflow_runs || !b.workflow_runs.length) { box.innerHTML = "<small>এখনো কিছু নেই।</small>"; }
     let active = false;
-    (b.workflow_runs || []).forEach(run => {
+    const runs = (b.workflow_runs || []).slice(0, 6);
+    const groups = await Promise.all(runs.map(r => loadJobs(r)));
+    runs.forEach((run, ri) => {
       const t0 = new Date(run.created_at).getTime();
       const h = hist.find(x => t0 >= x.t - 120000 && t0 <= x.t + 300000);
       const [txt, cls] = label(run);
@@ -228,8 +334,22 @@ async function refresh(){
       const row = document.createElement("div"); row.className = "run";
       const left = document.createElement("div");
       const t = document.createElement("div"); t.className = "t"; t.textContent = h ? (h.name || h.url.replace(/^https?:\/\//, "")) : "ভিডিও #" + run.run_number;
+      if (h && h.type) { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = TYPES[h.type] || h.type; t.appendChild(tg); }
+      else if (h && h.mode === "ad") { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "বিজ্ঞাপন"; t.appendChild(tg); }
       const s = document.createElement("div"); s.className = "s"; s.textContent = ago(run.created_at);
       left.append(t, s);
+      const g = groups[ri];
+      if (g && g.length) {
+        const total = g.length, doneN = g.filter(x => x.done).length, cur = g.find(x => x.running) || g.find(x => !x.done);
+        if (run.status !== "completed") {
+          const bar = document.createElement("div"); bar.className = "bar"; const bi = document.createElement("i"); bi.style.width = Math.round((doneN + (cur && cur.running ? 0.5 : 0)) / total * 100) + "%"; bar.appendChild(bi);
+          const st = document.createElement("div"); st.className = "step"; st.textContent = "এখন: " + (cur ? cur.lab : "শেষ") + " (" + Math.min(doneN + 1, total) + "/" + total + ")";
+          left.append(bar, st);
+        } else if (run.conclusion === "failure") {
+          const bad = g.find(x => x.failed);
+          if (bad) { const n = document.createElement("div"); n.className = "note"; n.textContent = "ব্যর্থ হয়েছে: " + bad.lab + " ধাপে। " + (HINTS[bad.lab] || ""); left.appendChild(n); }
+        }
+      }
       const right = document.createElement("div"); right.style.textAlign = "right";
       const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = txt;
       const a = document.createElement("a"); a.href = run.html_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "খুলুন"; a.style.display = "block"; a.style.marginTop = "4px"; a.style.fontSize = "14px";
