@@ -3,128 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2862ff">
+<meta name="theme-color" content="#123f3a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>অটো প্রোডাক্ট ভিডিও</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>অটো ভিডিও স্টুডিও</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--text:#14213d;--muted:#5b6785;--line:#dde3f0;--accent:#2862ff;--accent-text:#fff;--ok:#12805c;--bad:#c62828;--warn:#9a6700}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9aa7b8;--line:#2a3340;--accent:#4f8bff;--accent-text:#06122e;--ok:#3fb68b;--bad:#ff6b6b;--warn:#e3b341}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",sans-serif;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
-main{max-width:520px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}
-h1{font-size:20px;margin:0}
-.ver{font-size:12px;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-label{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
-input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
-input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{font:inherit;border:0;border-radius:12px;padding:14px 16px;cursor:pointer}
-.primary{width:100%;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:17px;margin-top:16px}
-.primary:disabled{opacity:.55}
-.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);padding:8px 12px;font-size:14px}
-details summary{cursor:pointer;color:var(--accent);padding:6px 0}
-.msg{margin-top:10px;font-size:14px;min-height:20px}
-.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
-.run{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.run:first-child{border-top:0}
-.run .t{font-size:14px;word-break:break-all}
-.run .s{font-size:13px;color:var(--muted)}
-.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
-a{color:var(--accent)}
-small{color:var(--muted)}
-ol{padding-left:20px;margin:6px 0}
-.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .5s}
-.step{font-size:13px;color:var(--muted)}
-.note{font-size:13px;color:var(--warn);margin-top:6px}
-.tag{font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--muted)}
+:root{--bg:#f3f5f4;--card:#fff;--ink:#0f1f1c;--muted:#5f726d;--line:#e1e8e6;--brand:#0f766e;--brand-d:#123f3a;--chip:#e0efec;--chip-ink:#0b5a53;--bad:#c0392b;--bad-bg:#fbeceb;--warn:#a85d00;--warn-bg:#fff3e0;--ok:#0f766e;--ok-bg:#e0efec;--shadow:0 1px 2px rgba(18,63,58,.06),0 6px 20px rgba(18,63,58,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1513;--card:#142220;--ink:#e8f1ef;--muted:#9bb0ab;--line:#24383a;--brand:#2fb5a7;--brand-d:#0d2e2a;--chip:#18403c;--chip-ink:#9be3d9;--bad:#ff8a80;--bad-bg:#3a1f1d;--warn:#ffc266;--warn-bg:#3a2c12;--ok:#5fd6c8;--ok-bg:#16413c;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.app{max-width:560px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.2px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand-d);display:grid;place-items:center}
+.logo svg{width:18px;height:18px;fill:#e0efec}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brand-d);color:#e0efec}
+.page{display:none;animation:in .25s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:var(--brand-d);color:#e8f6f3;border-radius:22px;padding:18px 20px;margin:4px 0 16px}
+.hero small{color:#9ccbc4;font-size:13px}
+.hero .big{font-size:34px;font-weight:700;line-height:1.2;margin:2px 0 4px}
+.hero .sub{font-size:13px;color:#9ccbc4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 2px;font-size:16px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 10px}
+.opt{font-size:12px;font-weight:600;color:var(--chip-ink);background:var(--chip);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+input[type=text],input[type=url],input[type=password],input:not([type]),select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:12px;cursor:pointer;line-height:1.25}
+.seg button[aria-pressed=true]{background:var(--brand-d);color:#e8f6f3;box-shadow:var(--shadow)}
+.seg small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.pickbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--brand);color:var(--brand);background:transparent;border-radius:14px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pickbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--chip);display:grid;place-items:center;font-size:11px;color:var(--chip-ink);text-align:center}
+.th img{width:100%;height:100%;object-fit:cover}
+.th b{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer}
+.go{width:100%;border:0;border-radius:18px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:16px;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 35%,transparent)}
+.go:disabled{opacity:.55}
+.go:active{transform:scale(.99)}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;cursor:pointer}
+.btn.pri{background:var(--brand-d);color:#e8f6f3;border-color:var(--brand-d)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msg{font-size:14px;margin-top:10px;min-height:20px;border-radius:12px}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad);background:var(--bad-bg);padding:10px 12px}.msg.warn{color:var(--warn);background:var(--warn-bg);padding:10px 12px}
+details summary{cursor:pointer;color:var(--brand);font-weight:600;padding:6px 0}
+.run{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.run .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.run .ttl{font-weight:600;word-break:break-word}
+.run .meta{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.tag{font-size:11px;font-weight:600;background:var(--chip);color:var(--chip-ink);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#34d3c1);border-radius:99px;transition:width .6s}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);padding:5px 0}
+.steps .d{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;line-height:1}
+.steps li.done{color:var(--ink)}.steps li.done .d{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps li.cur{color:var(--ink);font-weight:600}
+.steps li.cur .d{border-color:var(--brand);border-top-color:transparent;animation:spin .8s linear infinite}
+.steps li.fail{color:var(--bad);font-weight:600}.steps li.fail .d{background:var(--bad);border-color:var(--bad);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.note{font-size:13px;color:var(--warn);background:var(--warn-bg);border-radius:12px;padding:10px 12px;margin-top:10px}
+.link{color:var(--brand);font-weight:600;text-decoration:none;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.empty svg{width:44px;height:44px;stroke:var(--line);fill:none;stroke-width:1.6;margin-bottom:6px}
 .score{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:6px 0}
-.score select{width:auto}
+.score select{width:auto;padding:8px 10px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+nav.tabs button{position:relative;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;cursor:pointer}
+nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-selected=true]{color:var(--brand)}
+nav.tabs button[aria-selected=true] span.ic{background:var(--chip);border-radius:14px}
+nav.tabs span.ic{padding:3px 16px;display:grid;place-items:center;transition:background .2s}
+.badge{position:absolute;top:2px;right:calc(50% - 26px);background:var(--bad);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px;display:none}
+.badge.on{display:block}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+#player.on{display:flex!important}
+.vid{display:flex;gap:12px;align-items:center}
+.vid .ico{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none}
+.vid .ico svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vid .in{flex:1;min-width:0}
+.vid .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.vacts .btn{padding:8px 12px;font-size:13px}
+ol.help{padding-left:20px;margin:6px 0;font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
-<main>
-<header><h1>🎬 অটো প্রোডাক্ট ভিডিও</h1><span class="ver">অ্যাপ ২.১</span></header>
-
-<section class="card" id="setup">
-  <details id="setupBox">
-    <summary id="setupTitle">⚙️ একবারের সেটিং</summary>
-    <label for="owner">GitHub ইউজারনেম</label>
-    <input id="owner" autocapitalize="off" autocomplete="off" placeholder="যেমন: rasel123">
-    <label for="repo">রিপোজিটরির নাম</label>
-    <input id="repo" autocapitalize="off" autocomplete="off" value="auto-video">
-    <label for="token">টোকেন (শুধু এই ফোনে থাকবে)</label>
-    <input id="token" type="password" autocapitalize="off" autocomplete="off" placeholder="github_pat_...">
-    <div class="row" style="margin-top:12px">
-      <button class="ghost" id="saveBtn">সেভ ও পরীক্ষা</button>
-      <button class="ghost" id="clearBtn">মুছে ফেলো</button>
-    </div>
-    <div class="msg" id="setupMsg"></div>
-    <details style="margin-top:8px"><summary>টোকেন কীভাবে বানাব?</summary>
-      <ol>
-        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
-        <li>Repository access: <b>Only select repositories</b> → শুধু <b>auto-video</b></li>
-        <li>Permissions → <b>Actions: Read and write</b> (Metadata: Read-only নিজে থেকেই থাকে)</li>
-        <li>Generate করে কপি করুন, উপরের ঘরে বসান। টোকেন কাউকে পাঠাবেন না।</li>
-      </ol>
-    </details>
-  </details>
-</section>
-
-<section class="card">
-  <label for="url">প্রোডাক্টের লিংক (আপনার নিজের স্টোর)</label>
-  <input id="url" type="url" inputmode="url" autocapitalize="off" placeholder="https://shobipai.com/products/...">
-  <label for="name">প্রোডাক্টের নাম (না দিলেও চলবে)</label>
-  <input id="name" placeholder="যেমন: লুমিনাস ঘড়ি">
-  <div class="row">
-    <div><label for="mode">ভিডিওর ধরন</label>
-      <select id="mode"><option value="content">কনটেন্ট (মজা/এনগেজমেন্ট)</option><option value="ad">বিজ্ঞাপন (বিক্রির জন্য)</option></select></div>
-    <div><label for="voice">ভয়েস</label>
-      <select id="voice"><option value="female">নারী</option><option value="male">পুরুষ</option></select></div>
+<div class="app">
+  <div class="bar">
+    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span data-t="appname"></span></div>
+    <div class="lang" role="group" aria-label="language"><button id="lbn" aria-pressed="true">বাংলা</button><button id="len" aria-pressed="false">EN</button></div>
   </div>
-  <div id="typeBox"><label for="type">কনটেন্টের ঢং</label>
-    <select id="type"><option value="rotate">অ্যাপ ঘুরিয়ে বাছুক (সুপারিশ)</option><option value="auto">এআই প্রোডাক্ট দেখে বাছুক</option><option value="funny">মজার স্কিট</option><option value="compare">তুলনা</option><option value="curious">কৌতূহল</option><option value="fact">অবাক-করা তথ্য</option><option value="tip">কাজের টিপস</option></select></div>
-  <details>
-    <summary>আরও অপশন (সাধারণত লাগবে না)</summary>
-    <div class="row">
-      <div><label for="music">মিউজিক</label>
-        <select id="music"><option value="auto">অটো</option><option value="tech">টেক</option><option value="energetic">এনার্জেটিক</option><option value="warm">উষ্ণ</option><option value="premium">প্রিমিয়াম</option><option value="playful">মজার</option><option value="off">বন্ধ</option></select></div>
-      <div><label for="character">ক্যারেক্টার</label>
-        <select id="character"><option value="auto">অটো</option><option value="male">ছেলে</option><option value="female">মেয়ে</option><option value="neutral">নিরপেক্ষ</option><option value="off">বন্ধ</option></select></div>
-    </div>
-    <div class="row">
-      <div><label for="style">স্টাইল</label>
-        <select id="style"><option value="motion">মোশন গ্রাফিক্স</option><option value="classic">ক্লাসিক</option></select></div>
-      <div><label for="engine">ভয়েস ইঞ্জিন</label>
-        <select id="engine"><option value="gemini">জেমিনি (আবেগসহ)</option><option value="edge">মাইক্রোসফট</option></select></div>
-    </div>
-    <label for="theme">রঙের থিম</label>
-    <select id="theme"><option value="auto">অটো</option><option value="frost">ফ্রস্ট (হালকা নীল)</option><option value="gold">গোল্ড (গাঢ়)</option><option value="vivid">ভিভিড (রঙিন)</option><option value="warm">উষ্ণ (কমলা)</option></select>
-  </details>
-  <button class="primary" id="go">ভিডিও বানাও</button>
-  <div class="msg" id="goMsg"></div>
-</section>
 
-<section class="card">
-  <details>
-    <summary><b>পেজের ফল জানান</b> (কোন ধরন ভালো চলল)</summary>
-    <small>সপ্তাহ শেষে ফেসবুক ইনসাইট দেখে বলুন। "ঘুরিয়ে বাছুক" অপশনে অ্যাপ ভালো-চলা ধরনগুলো বেশি বানাবে। এই তথ্য শুধু এই ফোনে থাকে।</small>
-    <div id="scores"></div>
-  </details>
-</section>
+  <!-- NEW VIDEO -->
+  <section class="page on" id="p-new">
+    <div class="hero">
+      <small data-t="hero_s"></small>
+      <div class="big" id="heroBig">–</div>
+      <div class="sub" id="heroSub"></div>
+    </div>
 
-<section class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <b>সাম্প্রতিক ভিডিও</b><button class="ghost" id="refresh">রিফ্রেশ</button>
-  </div>
-  <div id="runs"><small>এখনো কিছু নেই।</small></div>
-  <small>তৈরি হতে সাধারণত ২–৫ মিনিট লাগে। শেষ হলে ভিডিও আপনার Google Drive-এ (সেট করা থাকলে) যাবে, না হলে "খুলুন" চেপে নিচে Artifacts থেকে নামান।</small>
-</section>
-</main>
+    <div class="card">
+      <h3 data-t="kind"></h3>
+      <div class="seg" id="modeSeg">
+        <button data-v="content" aria-pressed="true"><span data-t="m_content"></span><small data-t="m_content_s"></small></button>
+        <button data-v="ad" aria-pressed="false"><span data-t="m_ad"></span><small data-t="m_ad_s"></small></button>
+        <button data-v="trim" aria-pressed="false"><span data-t="m_trim"></span><small data-t="m_trim_s"></small></button>
+      </div>
+      <div id="typeBox">
+        <label class="f" for="type" data-t="style"></label>
+        <select id="type">
+          <option value="rotate" data-t="s_rotate"></option><option value="auto" data-t="s_auto"></option>
+          <option value="funny" data-t="s_funny"></option><option value="compare" data-t="s_compare"></option>
+          <option value="curious" data-t="s_curious"></option><option value="fact" data-t="s_fact"></option><option value="tip" data-t="s_tip"></option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span data-t="src"></span><span class="opt" data-t="optional"></span></h3>
+      <p class="hint" data-t="src_h"></p>
+      <label class="f" for="url" data-t="link"></label>
+      <input id="url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-ph="link_ph">
+      <label class="f" data-t="photos"></label>
+      <div class="pick">
+        <button class="pickbtn" id="photoBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><span data-t="add_photos"></span></button>
+        <button class="pickbtn" id="videoBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span data-t="add_video"></span></button>
+      </div>
+      <input id="photoIn" type="file" accept="image/*" multiple hidden>
+      <input id="videoIn" type="file" accept="video/*" hidden>
+      <div class="thumbs" id="thumbs"></div>
+      <label class="f" for="links" data-t="links"></label>
+      <textarea id="links" autocapitalize="off" data-ph="links_ph"></textarea>
+      <p class="hint" style="margin:6px 0 0" data-t="links_h"></p>
+    </div>
+
+    <div class="card">
+      <h3><span data-t="details"></span><span class="opt" data-t="optional"></span></h3>
+      <label class="f" for="name" data-t="pname"></label>
+      <input id="name" data-ph="pname_ph">
+      <div id="voiceBox">
+        <label class="f" data-t="voice"></label>
+        <div class="seg" id="voiceSeg">
+          <button data-v="female" aria-pressed="true" data-t="v_female"></button>
+          <button data-v="male" aria-pressed="false" data-t="v_male"></button>
+        </div>
+      </div>
+      <details id="moreBox" style="margin-top:8px">
+        <summary data-t="more"></summary>
+        <div id="contentOpts">
+          <div class="row2">
+            <div><label class="f" for="music" data-t="music"></label>
+              <select id="music"><option value="auto" data-t="auto"></option><option value="tech">Tech</option><option value="energetic">Energetic</option><option value="warm">Warm</option><option value="premium">Premium</option><option value="playful">Playful</option><option value="off" data-t="off"></option></select></div>
+            <div><label class="f" for="character" data-t="char"></label>
+              <select id="character"><option value="auto" data-t="auto"></option><option value="male" data-t="c_male"></option><option value="female" data-t="c_female"></option><option value="neutral" data-t="c_neutral"></option><option value="off" data-t="off"></option></select></div>
+          </div>
+          <div class="row2">
+            <div><label class="f" for="stylev" data-t="look"></label>
+              <select id="stylev"><option value="motion" data-t="l_motion"></option><option value="classic" data-t="l_classic"></option></select></div>
+            <div><label class="f" for="engine" data-t="engine"></label>
+              <select id="engine"><option value="gemini" data-t="e_gemini"></option><option value="edge" data-t="e_edge"></option></select></div>
+          </div>
+          <label class="f" for="theme" data-t="theme"></label>
+          <select id="theme"><option value="auto" data-t="auto"></option><option value="frost" data-t="t_frost"></option><option value="gold" data-t="t_gold"></option><option value="vivid" data-t="t_vivid"></option><option value="warm" data-t="t_warm"></option></select>
+        </div>
+      </details>
+    </div>
+
+    <button class="go" id="go" data-t="make"></button>
+    <div class="msg" id="goMsg"></div>
+  </section>
+
+  <!-- RUNNING -->
+  <section class="page" id="p-run">
+    <h2 style="margin:6px 0 12px;font-size:20px" data-t="tab_run"></h2>
+    <div id="runBox"></div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="page" id="p-his">
+    <h2 style="margin:6px 0 12px;font-size:20px" data-t="tab_his"></h2>
+    <h3 style="margin:0 0 8px;font-size:16px" data-t="myvids"></h3>
+    <div id="vidBox"></div>
+    <h3 style="margin:18px 0 8px;font-size:16px" data-t="runs_t"></h3>
+    <div id="hisBox"></div>
+    <div class="card">
+      <details>
+        <summary data-t="scores_t"></summary>
+        <p class="hint" data-t="scores_h"></p>
+        <div id="scores"></div>
+      </details>
+    </div>
+    <p class="hint" style="text-align:center" data-t="history_h"></p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="p-set">
+    <h2 style="margin:6px 0 12px;font-size:20px" data-t="tab_set"></h2>
+    <div class="card">
+      <label class="f" for="owner" data-t="owner"></label>
+      <input id="owner" autocapitalize="off" autocomplete="off" data-ph="owner_ph">
+      <label class="f" for="repo" data-t="repo"></label>
+      <input id="repo" autocapitalize="off" autocomplete="off" value="auto-video">
+      <label class="f" for="token" data-t="token"></label>
+      <input id="token" type="password" autocapitalize="off" autocomplete="off" placeholder="github_pat_...">
+      <div class="row2" style="margin-top:14px">
+        <button class="btn pri" id="saveBtn" data-t="save"></button>
+        <button class="btn" id="clearBtn" data-t="clear"></button>
+      </div>
+      <div class="msg" id="setupMsg"></div>
+      <details style="margin-top:6px"><summary data-t="tok_how"></summary>
+        <ol class="help" id="tokHelp"></ol>
+      </details>
+    </div>
+  </section>
+  <div class="ver" id="ver"></div>
+<div id="player" style="display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px">
+  <video id="pv" controls playsinline style="max-width:100%;max-height:78vh;border-radius:16px;background:#000"></video>
+  <button class="btn" id="pclose" data-t="close"></button>
+</div>
+</div>
+
+<nav class="tabs"><div class="in" role="tablist">
+  <button data-tab="new" role="tab" aria-selected="true"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span><span data-t="tab_new"></span></button>
+  <button data-tab="run" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><span data-t="tab_run"></span><i class="badge" id="runBadge">0</i></button>
+  <button data-tab="his" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-t="tab_his"></span></button>
+  <button data-tab="set" role="tab" aria-selected="false"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span data-t="tab_set"></span></button>
+</div></nav>
+
 <script>
 const $ = id => document.getElementById(id);
 const store = {
@@ -134,235 +256,457 @@ const store = {
 };
 const API = window.GH_API || "https://api.github.com";
 const WORKFLOW = "make-video.yml";
-const TYPES = {funny: "মজার স্কিট", compare: "তুলনা", curious: "কৌতূহল", fact: "অবাক-করা তথ্য", tip: "কাজের টিপস"};
-const STEPS = [
-  [/^0 /, "প্রস্তুতি"], [/^1 /, "ছবি ও স্ক্রিপ্ট"], [/^2 /, "ভয়েস"], [/^3 /, "দৃশ্য আঁকা"],
-  [/^4 /, "মিউজিক ও জোড়া"], [/^5 /, "ড্রাইভে জমা"], [/^6 /, "কপি রাখা"]
-];
-const HINTS = {
-  "ছবি ও স্ক্রিপ্ট": "পেজ থেকে ছবি পাওয়া যায়নি বা স্ক্রিপ্ট লেখা যায়নি। লিংকটা আপনার নিজের স্টোরের খোলা প্রোডাক্ট পেজ কি না দেখুন (মার্কেটপ্লেস বা লগইন পেজ চলে না)।",
-  "ভয়েস": "ভয়েস বানানো যায়নি। আবার চেষ্টা করুন, বা ভয়েস ইঞ্জিন \"মাইক্রোসফট\" বেছে নিন।",
-  "দৃশ্য আঁকা": "দৃশ্য আঁকতে সমস্যা হয়েছে। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",
-  "মিউজিক ও জোড়া": "ভিডিও জোড়া লাগাতে সমস্যা হয়েছে। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",
-  "প্রস্তুতি": "প্রস্তুতির ধাপে সমস্যা, সম্ভবত গিটহাবের সাময়িক ত্রুটি। একটু পরে আবার চেষ্টা করুন।"
-};
-const BAD_HOSTS = /(^|\.)(alibaba|aliexpress|1688|temu|amazon|ebay|daraz|shein)\./i;
-const jobCache = {};
-let timer = null;
+const APP_VER = "2.2";
+const MAX_UPLOAD = 24 * 1024 * 1024;
 
+/* ---------- language ---------- */
+const L = {
+ bn: {
+  myvids:"আমার ভিডিও", runs_t:"কাজের তালিকা", play:"দেখুন", dl:"ডাউনলোড", share:"শেয়ার", info:"তথ্য (JSON)", close:"বন্ধ", loading:"আনছি…", dl_done:"নামানো হয়েছে ✓", empty_vid:"এখনো কোনো ভিডিও জমা হয়নি। ভিডিও তৈরি শেষ হলে এখানে আসবে (শেষ ১৫টা থাকে)।", vid_err:"ভিডিও আনা যায়নি। টোকেনে Contents: Read ও make-video.yml এর v2.2 ঠিক আছে কি না দেখুন।", mb:n=>n+" MB",
+  appname:"অটো ভিডিও স্টুডিও", hero_s:"গত ৭ দিনে তৈরি", hero_v:n=>n+"টা ভিডিও", hero_none:"এখনো কোনো ভিডিও নেই", hero_run:n=>n+"টা চলছে",
+  kind:"ভিডিওর ধরন", m_content:"কনটেন্ট", m_content_s:"মজা ও এনগেজমেন্ট", m_ad:"বিজ্ঞাপন", m_ad_s:"বিক্রির জন্য", m_trim:"ছাঁটাই", m_trim_s:"লম্বা ভিডিও ছোট",
+  style:"কনটেন্টের ঢং", s_rotate:"অ্যাপ ঘুরিয়ে বাছুক (সুপারিশ)", s_auto:"এআই প্রোডাক্ট দেখে বাছুক", s_funny:"মজার স্কিট", s_compare:"তুলনা", s_curious:"কৌতূহল", s_fact:"অবাক-করা তথ্য", s_tip:"কাজের টিপস",
+  src:"মিডিয়ার উৎস", optional:"ঐচ্ছিক", src_h:"তিনটার যেকোনো একটা বা সবগুলো দিতে পারেন। কিছু না দিলে ভিডিও হবে না।",
+  link:"প্রোডাক্টের লিংক (আপনার নিজের স্টোর)", link_ph:"https://techerabd.storeline.io/product/...", photos:"ছবি ও ভিডিও আপলোড",
+  add_photos:"ছবি", add_video:"ভিডিও", links:"ছবি/ভিডিওর লিংক", links_ph:"প্রতি লাইনে একটা: সরাসরি লিংক বা গুগল ড্রাইভ শেয়ার লিংক",
+  links_h:"বড় ভিডিও (২৪ MB এর বেশি) গুগল ড্রাইভে তুলে 'লিংকওয়ালা সবাই দেখতে পারবে' করে লিংক এখানে দিন।",
+  details:"বিস্তারিত", pname:"প্রোডাক্টের নাম", pname_ph:"যেমন: হোকো W35 হেডফোন", voice:"ভয়েস", v_female:"নারী", v_male:"পুরুষ",
+  more:"আরও অপশন (সাধারণত লাগবে না)", music:"মিউজিক", char:"ক্যারেক্টার", look:"স্টাইল", engine:"ভয়েস ইঞ্জিন", theme:"রঙের থিম",
+  auto:"অটো", off:"বন্ধ", c_male:"ছেলে", c_female:"মেয়ে", c_neutral:"নিরপেক্ষ", l_motion:"মোশন গ্রাফিক্স", l_classic:"ক্লাসিক",
+  e_gemini:"জেমিনি (আবেগসহ)", e_edge:"মাইক্রোসফট", t_frost:"ফ্রস্ট (হালকা নীল)", t_gold:"গোল্ড (গাঢ়)", t_vivid:"ভিভিড (রঙিন)", t_warm:"উষ্ণ (কমলা)",
+  make:"ভিডিও বানাও", tab_new:"নতুন", tab_run:"চলমান", tab_his:"ইতিহাস", tab_set:"সেটিং",
+  scores_t:"পেজের ফল জানান (কোন ধরন ভালো চলল)", scores_h:"সপ্তাহ শেষে ফেসবুক ইনসাইট দেখে বলুন। 'ঘুরিয়ে বাছুক' অপশনে অ্যাপ ভালো-চলা ধরন বেশি বানাবে। তথ্য শুধু এই ফোনে থাকে।",
+  sc0:"জানি না / সাধারণ", sc2:"ভালো চলেছে", scm:"কম চলেছে",
+  history_h:"ভিডিও তৈরি হতে সাধারণত ২–৫ মিনিট লাগে। শেষ হলে এখানে 'আমার ভিডিও'-তে আসে (শেষ ১৫টা থাকে), আর Google Drive সেট করা থাকলে সেখানেও যায়।",
+  owner:"GitHub ইউজারনেম", owner_ph:"যেমন: rasel123", repo:"রিপোজিটরির নাম", token:"টোকেন (শুধু এই ফোনে থাকবে)",
+  save:"সেভ ও পরীক্ষা", clear:"মুছে ফেলো", tok_how:"টোকেন কীভাবে বানাব?",
+  tok:["GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token","Repository access: Only select repositories → শুধু auto-video","Permissions: Actions = Read and write, আর Contents = Read and write (ভিডিও দেখা/নামানো ও ছবি আপলোডের জন্য; Metadata নিজে থেকেই থাকে)","Generate করে কপি করে উপরের ঘরে বসান। টোকেন কাউকে পাঠাবেন না।"],
+  empty_run:"এখন কোনো কাজ চলছে না", empty_his:"এখনো কোনো ভিডিও নেই", open:"খুলুন", ago_now:"এইমাত্র", ago_m:n=>n+" মিনিট আগে", ago_h:n=>n+" ঘণ্টা আগে", ago_d:n=>n+" দিন আগে",
+  st_ok:"তৈরি ✓", st_bad:"ব্যর্থ", st_cancel:"বাতিল", st_run:"তৈরি হচ্ছে", st_wait:"লাইনে",
+  step_of:(a,b)=>"ধাপ "+a+"/"+b, failed_at:"ব্যর্থ হয়েছে: ",
+  steps:["প্রস্তুতি","ছবি ও স্ক্রিপ্ট","ভয়েস","দৃশ্য আঁকা","মিউজিক ও জোড়া","ড্রাইভে জমা","কপি রাখা"],
+  hints:{1:"পেজ থেকে ছবি পাওয়া যায়নি বা স্ক্রিপ্ট লেখা যায়নি। লিংকটা আপনার স্টোরের খোলা পেজ কি না দেখুন, অথবা ছবি/লিংক সরাসরি দিন।",2:"ভয়েস বানানো যায়নি। আবার চেষ্টা করুন, বা ভয়েস ইঞ্জিন 'মাইক্রোসফট' বেছে নিন।",3:"দৃশ্য আঁকতে সমস্যা। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",4:"ভিডিও জোড়া লাগাতে সমস্যা। রান পেজের লগের শেষ কয়েক লাইন আমাকে পাঠান।",0:"প্রস্তুতির ধাপে সমস্যা, সম্ভবত সাময়িক ত্রুটি। একটু পরে আবার চেষ্টা করুন।"},
+  tag_ad:"বিজ্ঞাপন", tag_trim:"ছাঁটাই", video_n:n=>"ভিডিও #"+n,
+  e_setup1:"আগে সেটিং ট্যাবে GitHub তথ্য দিন।", e_need:"লিংক, ছবি, ভিডিও বা মিডিয়ার লিংক — অন্তত একটা দিন।", e_url:"লিংকটা https:// দিয়ে শুরু হতে হবে।",
+  e_bad_host:"এটা আপনার নিজের স্টোর নয়, অন্যের মার্কেটপ্লেস। অনুমতি ছাড়া ছবি ব্যবহার করবেন না, আর এসব সাইট অ্যাপ সাধারণত পড়তেও পারে না। তবুও পাঠাবেন?",
+  e_trim_vid:"ছাঁটাই মোডে একটা ভিডিও লাগবে: ভিডিও আপলোড করুন বা ভিডিওর লিংক দিন।",
+  e_big:n=>n+" এর আকার ২৪ MB এর বেশি। গুগল ড্রাইভে তুলে লিংক দিন।", e_perm:"অনুমতি নেই। টোকেনে Contents: Read and write যোগ করুন (সেটিং ট্যাবে নিয়ম আছে)।",
+  up:(i,n)=>"আপলোড হচ্ছে "+i+"/"+n+"…", sending:"পাঠাচ্ছি…", started:"কাজ শুরু হয়েছে ✓", style_is:s=>" ঢং: "+s+"।",
+  net:"ইন্টারনেট বা নেটওয়ার্ক সমস্যা।", fill3:"তিনটা ঘরই পূরণ করুন।", testing:"পরীক্ষা করছি…", conn_ok:"সংযোগ ঠিক আছে ✓", priv:" (রিপো প্রাইভেট, ভালো)", pub:" (সতর্কতা: রিপো পাবলিক)", cleared:"মুছে ফেলা হয়েছে।",
+  er401:"টোকেন ঠিক নেই বা মেয়াদ শেষ। নতুন টোকেন বানান।", er403:"অনুমতি নেই। টোকেনে Actions: Read and write দিয়েছেন কি?", er404:"রিপোজিটরি বা ওয়ার্কফ্লো পাওয়া যায়নি। ইউজারনেম, রিপোর নাম আর make-video.yml দেখুন।",
+  er422:"ওয়ার্কফ্লোতে নতুন অপশন (ছাঁটাই মোড) এখনো যোগ হয়নি। v2.2 এর make-video.yml টা GitHub-এ বসান।", er_n:n=>"ত্রুটি "+n
+ },
+ en: {
+  myvids:"My videos", runs_t:"Job list", play:"Play", dl:"Download", share:"Share", info:"Info (JSON)", close:"Close", loading:"Loading…", dl_done:"Downloaded ✓", empty_vid:"No videos saved yet. They appear here when a video is done (the latest 15 are kept).", vid_err:"Could not load the video. Check the token has Contents: Read and the v2.2 make-video.yml is in place.", mb:n=>n+" MB",
+  appname:"Auto Video Studio", hero_s:"Made in the last 7 days", hero_v:n=>n+(n===1?" video":" videos"), hero_none:"No videos yet", hero_run:n=>n+" running",
+  kind:"Video type", m_content:"Content", m_content_s:"fun & engagement", m_ad:"Ad", m_ad_s:"to sell", m_trim:"Trim", m_trim_s:"shorten a long video",
+  style:"Content style", s_rotate:"Let the app rotate (recommended)", s_auto:"AI picks from the product", s_funny:"Funny skit", s_compare:"Comparison", s_curious:"Curiosity", s_fact:"Surprising fact", s_tip:"Useful tip",
+  src:"Media source", optional:"optional", src_h:"Give any one of the three, or all. With nothing, no video can be made.",
+  link:"Product link (your own store)", link_ph:"https://techerabd.storeline.io/product/...", photos:"Upload photos & video",
+  add_photos:"Photos", add_video:"Video", links:"Photo / video links", links_ph:"One per line: direct link or Google Drive share link",
+  links_h:"For big videos (over 24 MB) upload to Google Drive, set 'Anyone with the link can view' and paste the link here.",
+  details:"Details", pname:"Product name", pname_ph:"e.g. Hoco W35 headphone", voice:"Voice", v_female:"Female", v_male:"Male",
+  more:"More options (usually not needed)", music:"Music", char:"Character", look:"Look", engine:"Voice engine", theme:"Colour theme",
+  auto:"Auto", off:"Off", c_male:"Boy", c_female:"Girl", c_neutral:"Neutral", l_motion:"Motion graphics", l_classic:"Classic",
+  e_gemini:"Gemini (with emotion)", e_edge:"Microsoft", t_frost:"Frost (light blue)", t_gold:"Gold (dark)", t_vivid:"Vivid (colourful)", t_warm:"Warm (orange)",
+  make:"Make video", tab_new:"New", tab_run:"Running", tab_his:"History", tab_set:"Settings",
+  scores_t:"Tell how your page did (which style worked)", scores_h:"Check Facebook Insights at week end and tell the app. 'Let the app rotate' then makes the styles that worked more often. Stored only on this phone.",
+  sc0:"Don't know / normal", sc2:"Worked well", scm:"Worked less",
+  history_h:"A video usually takes 2–5 minutes. When done it appears under 'My videos' (the latest 15 are kept), and goes to Google Drive too if set up.",
+  owner:"GitHub username", owner_ph:"e.g. rasel123", repo:"Repository name", token:"Token (stays only on this phone)",
+  save:"Save & test", clear:"Clear", tok_how:"How do I make a token?",
+  tok:["GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token","Repository access: Only select repositories → just auto-video","Permissions: Actions = Read and write, and Contents = Read and write (for viewing/downloading videos and uploading photos; Metadata is automatic)","Generate, copy and paste above. Never share the token."],
+  empty_run:"Nothing is running now", empty_his:"No videos yet", open:"Open", ago_now:"just now", ago_m:n=>n+" min ago", ago_h:n=>n+" h ago", ago_d:n=>n+" d ago",
+  st_ok:"Done ✓", st_bad:"Failed", st_cancel:"Cancelled", st_run:"Making", st_wait:"Queued",
+  step_of:(a,b)=>"Step "+a+" of "+b, failed_at:"Failed at: ",
+  steps:["Setup","Media & script","Voice","Drawing scenes","Music & joining","Save to Drive","Keep a copy"],
+  hints:{1:"No pictures found or the script could not be written. Check the link is an open page of your store, or give pictures/links directly.",2:"The voice failed. Try again, or pick the 'Microsoft' voice engine.",3:"Trouble drawing scenes. Send the last lines of the run log.",4:"Trouble joining the video. Send the last lines of the run log.",0:"Setup failed, probably a temporary error. Try again shortly."},
+  tag_ad:"Ad", tag_trim:"Trim", video_n:n=>"Video #"+n,
+  e_setup1:"First fill in the GitHub details in Settings.", e_need:"Give at least one: a link, photos, a video, or media links.", e_url:"The link must start with https://",
+  e_bad_host:"This is not your own store but someone else's marketplace. Don't use media without permission; the app usually cannot read these sites anyway. Send anyway?",
+  e_trim_vid:"Trim mode needs a video: upload one or give a video link.",
+  e_big:n=>n+" is over 24 MB. Upload it to Google Drive and give the link.", e_perm:"No permission to upload. Add Contents: Read and write to the token (see Settings).",
+  up:(i,n)=>"Uploading "+i+"/"+n+"…", sending:"Sending…", started:"Started ✓", style_is:s=>" Style: "+s+".",
+  net:"Internet or network problem.", fill3:"Fill in all three fields.", testing:"Testing…", conn_ok:"Connection OK ✓", priv:" (repo is private, good)", pub:" (warning: repo is public)", cleared:"Cleared.",
+  er401:"Token is wrong or expired. Make a new one.", er403:"No permission. Does the token have Actions: Read and write?", er404:"Repository or workflow not found. Check username, repo name and make-video.yml.",
+  er422:"The workflow lacks the new options (trim mode). Paste the v2.2 make-video.yml into GitHub.", er_n:n=>"Error "+n
+ }
+};
+let lang = store.get("lang", "bn");
+const t = (k, ...a) => { const v = (L[lang][k] !== undefined ? L[lang][k] : L.bn[k]); return typeof v === "function" ? v(...a) : v; };
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
+  document.querySelectorAll("[data-ph]").forEach(el => { el.placeholder = t(el.dataset.ph); });
+  $("lbn").setAttribute("aria-pressed", lang === "bn"); $("len").setAttribute("aria-pressed", lang === "en");
+  $("tokHelp").innerHTML = ""; t("tok").forEach(x => { const li = document.createElement("li"); li.textContent = x; $("tokHelp").appendChild(li); });
+  $("ver").textContent = t("appname") + " " + APP_VER;
+  renderScores(); renderAll(); renderVids();
+}
+$("lbn").onclick = () => { lang = "bn"; store.set("lang", lang); applyLang(); };
+$("len").onclick = () => { lang = "en"; store.set("lang", lang); applyLang(); };
+
+/* ---------- tabs ---------- */
+function tab(name){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + name));
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === name));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { tab(b.dataset.tab); if (b.dataset.tab === "his") loadVids(); });
+
+/* ---------- segmented controls ---------- */
+const seg = { mode: "content", voice: "female" };
+function segInit(id, key, cb){
+  const box = $(id);
+  box.querySelectorAll("button").forEach(b => b.onclick = () => {
+    seg[key] = b.dataset.v; box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (cb) cb();
+  });
+}
+function setSeg(id, key, v){ seg[key] = v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v)); }
+function syncMode(){
+  $("typeBox").style.display = seg.mode === "content" ? "" : "none";
+  $("voiceBox").style.display = seg.mode === "trim" ? "none" : "";
+  $("contentOpts").style.display = seg.mode === "trim" ? "none" : "";
+}
+segInit("modeSeg", "mode", syncMode); segInit("voiceSeg", "voice");
+
+/* ---------- GitHub helpers ---------- */
+const TYPES = () => ({funny: t("s_funny"), compare: t("s_compare"), curious: t("s_curious"), fact: t("s_fact"), tip: t("s_tip")});
+const BAD_HOSTS = /(^|\.)(alibaba|aliexpress|1688|temu|amazon|ebay|daraz|shein)\./i;
+const STEP_RES = [/^0 /, /^1 /, /^2 /, /^3 /, /^4 /, /^5 /, /^6 /];
 function cfg(){ return store.get("cfg", {}); }
 function ready(){ const c = cfg(); return c.owner && c.repo && c.token; }
-async function gh(path, opts = {}){
+function gh(path, opts = {}){
   const c = cfg();
-  const r = await fetch(API + path, Object.assign({}, opts, {
-    headers: Object.assign({
-      "Authorization": "Bearer " + c.token,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28"
-    }, opts.headers || {})
-  }));
-  return r;
+  return fetch(API + path, Object.assign({}, opts, { headers: Object.assign({
+    "Authorization": "Bearer " + c.token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opts.headers || {}) }));
 }
 function msg(el, text, cls){ el.textContent = text; el.className = "msg " + (cls || ""); }
 function errText(r, body){
-  if (r.status === 401) return "টোকেন ঠিক নেই বা মেয়াদ শেষ। নতুন টোকেন বানান।";
-  if (r.status === 403) return "অনুমতি নেই। টোকেনে Actions: Read and write দিয়েছেন কি?";
-  if (r.status === 404) return "রিপোজিটরি বা ওয়ার্কফ্লো পাওয়া যায়নি। ইউজারনেম, রিপোর নাম আর make-video.yml ফাইল দেখুন।";
-  if (r.status === 422) return "ওয়ার্কফ্লোতে নতুন অপশনগুলো এখনো যোগ হয়নি। v2.0 এর make-video.yml টা GitHub-এ বসান।";
-  return "ত্রুটি " + r.status + (body && body.message ? ": " + body.message : "");
+  if (r.status === 401) return t("er401"); if (r.status === 403) return t("er403"); if (r.status === 404) return t("er404"); if (r.status === 422) return t("er422");
+  return t("er_n", r.status) + (body && body.message ? ": " + body.message : "");
+}
+function slug(u){ return (u || "").replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 50).replace(/^-+|-+$/g, ""); }
+
+/* ---------- uploads ---------- */
+let photos = [], video = null;
+function renderThumbs(){
+  const box = $("thumbs"); box.innerHTML = "";
+  photos.forEach((f, i) => {
+    const d = document.createElement("div"); d.className = "th";
+    const im = document.createElement("img"); im.alt = ""; im.src = URL.createObjectURL(f); d.appendChild(im);
+    const x = document.createElement("b"); x.textContent = "×"; x.onclick = () => { photos.splice(i, 1); renderThumbs(); }; d.appendChild(x); box.appendChild(d);
+  });
+  if (video) { const d = document.createElement("div"); d.className = "th"; d.textContent = "🎬 " + video.name.slice(0, 14);
+    const x = document.createElement("b"); x.textContent = "×"; x.onclick = () => { video = null; renderThumbs(); }; d.appendChild(x); box.appendChild(d); }
+}
+$("photoBtn").onclick = () => $("photoIn").click(); $("videoBtn").onclick = () => $("videoIn").click();
+$("photoIn").onchange = e => { photos = photos.concat([...e.target.files]).slice(0, 8); e.target.value = ""; renderThumbs(); };
+$("videoIn").onchange = e => { video = e.target.files[0] || null; e.target.value = ""; renderThumbs(); };
+
+function shrinkImage(file){        // phone photos are huge: resize to 1600px JPEG before uploading
+  return new Promise(res => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(url); res(b || file); }, "image/jpeg", 0.88);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+    img.src = url;
+  });
+}
+function toBase64(blob){
+  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
+}
+async function putFile(job, name, blob){
+  const c = cfg();
+  const r = await gh(`/repos/${c.owner}/${c.repo}/contents/jobs/${job}/${name}`, {
+    method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: "upload " + name, content: await toBase64(blob), branch: store.get("branch", "main") }) });
+  return r;
 }
 
-function syncMode(){ $("typeBox").style.display = $("mode").value === "content" ? "" : "none"; }
-$("mode").onchange = syncMode;
-
+/* ---------- content type rotation ---------- */
 function scoresGet(){ return store.get("scores", {}); }
 function renderScores(){
-  const sc = scoresGet(), box = $("scores"); box.innerHTML = "";
-  Object.keys(TYPES).forEach(k => {
+  const sc = scoresGet(), box = $("scores"); box.innerHTML = ""; const T = TYPES();
+  Object.keys(T).forEach(k => {
     const row = document.createElement("div"); row.className = "score";
-    const l = document.createElement("span"); l.textContent = TYPES[k];
+    const l = document.createElement("span"); l.textContent = T[k];
     const sel = document.createElement("select");
-    [["0", "জানি না / সাধারণ"], ["2", "ভালো চলেছে"], ["-0.6", "কম চলেছে"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); });
+    [["0", t("sc0")], ["2", t("sc2")], ["-0.6", t("scm")]].forEach(([v, x]) => { const o = document.createElement("option"); o.value = v; o.textContent = x; sel.appendChild(o); });
     sel.value = String(sc[k] || 0);
     sel.onchange = () => { const s2 = scoresGet(); s2[k] = parseFloat(sel.value); store.set("scores", s2); };
     row.append(l, sel); box.appendChild(row);
   });
 }
-// pick a content type: weighted by what worked, and not the same as the last two videos
 function pickType(){
   const sc = scoresGet(), recent = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type);
-  const keys = Object.keys(TYPES);
+  const keys = Object.keys(TYPES());
   const w = keys.map(k => Math.max(0.25, 1 + (sc[k] || 0)) * (recent.includes(k) ? 0.15 : 1));
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let i = 0; i < keys.length; i++) { r -= w[i]; if (r <= 0) return keys[i]; }
   return keys[0];
 }
 
+/* ---------- settings ---------- */
 function loadForm(){
   const c = cfg();
   $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = c.token || "";
   const o = store.get("opts", {});
-  ["mode","voice","type","style","engine","music","character","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
-  syncMode(); renderScores();
-  $("setupBox").open = !ready();
-  $("setupTitle").textContent = ready() ? "⚙️ সেটিং (করা আছে ✓)" : "⚙️ একবারের সেটিং";
+  ["type","music","character","stylev","engine","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
+  if (o.mode) setSeg("modeSeg", "mode", o.mode); if (o.voice) setSeg("voiceSeg", "voice", o.voice);
+  syncMode();
 }
-
 $("saveBtn").onclick = async () => {
   const c = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() };
-  if (!c.owner || !c.repo || !c.token) return msg($("setupMsg"), "তিনটা ঘরই পূরণ করুন।", "bad");
-  store.set("cfg", c);
-  msg($("setupMsg"), "পরীক্ষা করছি…");
+  if (!c.owner || !c.repo || !c.token) return msg($("setupMsg"), t("fill3"), "bad");
+  store.set("cfg", c); msg($("setupMsg"), t("testing"));
   try {
-    const r = await gh(`/repos/${c.owner}/${c.repo}`);
-    const b = await r.json().catch(() => ({}));
+    const r = await gh(`/repos/${c.owner}/${c.repo}`); const b = await r.json().catch(() => ({}));
     if (!r.ok) return msg($("setupMsg"), errText(r, b), "bad");
     const w = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}`);
     if (!w.ok) return msg($("setupMsg"), errText(w, {}), "bad");
     store.set("branch", b.default_branch || "main");
-    msg($("setupMsg"), "সংযোগ ঠিক আছে ✓" + (b.private ? " (রিপো প্রাইভেট, ভালো)" : " (সতর্কতা: রিপো পাবলিক)"), b.private ? "ok" : "warn");
-    $("setupTitle").textContent = "⚙️ সেটিং (করা আছে ✓)";
-    setTimeout(() => { $("setupBox").open = false; }, 1200);
+    msg($("setupMsg"), t("conn_ok") + (b.private ? t("priv") : t("pub")), b.private ? "ok" : "warn");
     refresh();
-  } catch(e){ msg($("setupMsg"), "ইন্টারনেট বা নেটওয়ার্ক সমস্যা।", "bad"); }
+  } catch(e){ msg($("setupMsg"), t("net"), "bad"); }
 };
-$("clearBtn").onclick = () => { store.del("cfg"); store.del("history"); loadForm(); $("runs").innerHTML = "<small>এখনো কিছু নেই।</small>"; msg($("setupMsg"), "মুছে ফেলা হয়েছে।", "ok"); };
+$("clearBtn").onclick = () => { store.del("cfg"); store.del("history"); loadForm(); renderAll(); msg($("setupMsg"), t("cleared"), "ok"); };
 
-function slug(u){
-  return u.replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 60).replace(/^-+|-+$/g, "") || "product";
-}
-
+/* ---------- make a video ---------- */
 $("go").onclick = async () => {
-  if (!ready()) { $("setupBox").open = true; return msg($("goMsg"), "আগে উপরের সেটিং করুন।", "bad"); }
+  if (!ready()) { tab("set"); return msg($("setupMsg"), t("e_setup1"), "bad"); }
   const url = $("url").value.trim();
-  if (!/^https?:\/\/\S+$/i.test(url)) return msg($("goMsg"), "সঠিক প্রোডাক্ট লিংক দিন (https:// দিয়ে শুরু)।", "bad");
+  const links = $("links").value.split(/\s+/).filter(Boolean);
+  if (!url && !photos.length && !video && !links.length) return msg($("goMsg"), t("e_need"), "bad");
+  if (url && !/^https?:\/\/\S+$/i.test(url)) return msg($("goMsg"), t("e_url"), "bad");
+  if (links.some(l => !/^https?:\/\/\S+$/i.test(l))) return msg($("goMsg"), t("e_url"), "bad");
+  const mode = seg.mode;
+  const hasVideo = !!video || links.some(l => /drive\.google\.com|\.(mp4|mov|webm|m4v)(\?|$)/i.test(l)) || !!url;
+  if (mode === "trim" && !hasVideo) return msg($("goMsg"), t("e_trim_vid"), "bad");
   let host = ""; try { host = new URL(url).hostname; } catch(e){}
-  if (BAD_HOSTS.test(host) && !confirm("এটা আপনার নিজের স্টোর নয়, অন্যের মার্কেটপ্লেস। অনুমতি ছাড়া ছবি ব্যবহার করবেন না, আর এসব সাইট অ্যাপ সাধারণত পড়তেও পারে না। তবুও পাঠাবেন?")) return;
-  const opts = {}; ["mode","voice","type","style","engine","music","character","theme"].forEach(k => opts[k] = $(k).value);
-  store.set("opts", opts);
-  const mode = opts.mode;
+  if (BAD_HOSTS.test(host) && !confirm(t("e_bad_host"))) return;
+  if (video && video.size > MAX_UPLOAD) return msg($("goMsg"), t("e_big", video.name), "bad");
+
+  const opts = { mode, voice: seg.voice };
+  ["type","music","character","stylev","engine","theme"].forEach(k => opts[k] = $(k).value); store.set("opts", opts);
   let type = "";
   if (mode === "content") type = opts.type === "rotate" ? pickType() : (opts.type === "auto" ? "" : opts.type);
   const extra = [];
   if (type) extra.push("type=" + type);
-  ["style","engine","music","character","theme"].forEach(k => { if (opts[k] && opts[k] !== "auto") extra.push(k + "=" + opts[k]); });
-  if (mode === "content" && !type) { /* AI chooses; ask it to avoid the last two types */
-    const rec = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type);
-    if (rec.length) extra.push("avoid=" + rec.join(","));
-  }
-  const inputs = { job: slug(url), product_url: url, product_name: $("name").value.trim(), mode: mode, voice: opts.voice, options: extra.join(" ") };
-  $("go").disabled = true; msg($("goMsg"), "পাঠাচ্ছি…");
+  [["style","stylev"],["engine","engine"],["music","music"],["character","character"],["theme","theme"]].forEach(([k, id]) => { if (opts[id] && opts[id] !== "auto" && mode !== "trim") extra.push(k + "=" + opts[id]); });
+  if (mode === "content" && !type) { const rec = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type); if (rec.length) extra.push("avoid=" + rec.join(",")); }
+
+  const uploads = photos.length + (video ? 1 : 0);
+  const d = new Date(), pad = n => String(n).padStart(2, "0");
+  const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
+  let job = slug(url) || slug($("name").value) || "video";
+  if (uploads) job = (slug(url) || slug($("name").value) || "up") + "-" + stamp;
+
+  $("go").disabled = true;
   try {
     const c = cfg();
-    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/dispatches`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ref: store.get("branch", "main"), inputs })
-    });
-    if (r.status === 204) {
-      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now(), type: type, mode: mode }); store.set("history", h.slice(0, 30));
-      msg($("goMsg"), "কাজ শুরু হয়েছে ✓" + (type ? " ঢং: " + TYPES[type] + "।" : "") + " নিচে অবস্থা দেখুন।", "ok");
-      $("url").value = ""; $("name").value = "";
-      setTimeout(refresh, 4000);
-    } else {
-      const b = await r.json().catch(() => ({}));
-      msg($("goMsg"), errText(r, b), "bad");
+    if (uploads) {
+      let i = 0;
+      const files = photos.map(f => ({ f, kind: "img" })).concat(video ? [{ f: video, kind: "vid" }] : []);
+      for (const it of files) {
+        i++; msg($("goMsg"), t("up", i, uploads));
+        const isImg = it.kind === "img";
+        const blob = isImg ? await shrinkImage(it.f) : it.f;
+        const ext = isImg ? ".jpg" : ((it.f.name.match(/\.(mp4|mov|webm|m4v)$/i) || [".mp4"])[0].toLowerCase());
+        const r = await putFile(job, "up_" + String(i).padStart(2, "0") + ext, blob);
+        if (!r.ok) {
+          const b = await r.json().catch(() => ({}));
+          msg($("goMsg"), (r.status === 403 || r.status === 404) ? t("e_perm") : errText(r, b), "bad"); $("go").disabled = false; return;
+        }
+      }
     }
-  } catch(e){ msg($("goMsg"), "ইন্টারনেট বা নেটওয়ার্ক সমস্যা।", "bad"); }
+    msg($("goMsg"), t("sending"));
+    const inputs = { job, product_url: url, product_name: $("name").value.trim(), mode, voice: seg.voice, media_urls: links.join(" "), options: extra.join(" ") };
+    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: store.get("branch", "main"), inputs }) });
+    if (r.status === 204) {
+      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now(), type, mode, job }); store.set("history", h.slice(0, 40));
+      msg($("goMsg"), t("started") + (type ? t("style_is", TYPES()[type]) : ""), "ok");
+      $("url").value = ""; $("name").value = ""; $("links").value = ""; photos = []; video = null; renderThumbs();
+      setTimeout(() => { tab("run"); refresh(); }, 700); setTimeout(refresh, 5000);
+    } else { const b = await r.json().catch(() => ({})); msg($("goMsg"), errText(r, b), "bad"); }
+  } catch(e){ msg($("goMsg"), t("net"), "bad"); }
   $("go").disabled = false;
 };
 
+/* ---------- my videos (saved by the workflow in outputs/) ---------- */
+let vids = [], vidsLoaded = false;
+function vidDate(n){ const m = n.match(/_(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; }
+async function loadVids(){
+  if (!ready()) { vids = []; renderVids(); return; }
+  const c = cfg();
+  try {
+    const r = await gh(`/repos/${c.owner}/${c.repo}/contents/outputs?ref=${encodeURIComponent(store.get("branch", "main"))}`);
+    if (r.status === 404) { vids = []; vidsLoaded = true; renderVids(); return; }
+    if (!r.ok) { vidsLoaded = true; vids = null; renderVids(errText(r, {})); return; }
+    const list = await r.json();
+    const jsons = {}; list.filter(f => /\.json$/.test(f.name)).forEach(f => jsons[f.name.replace(/\.json$/, "")] = f);
+    vids = list.filter(f => /\.mp4$/.test(f.name)).map(f => ({ name: f.name, size: f.size, path: f.path, json: jsons[f.name.replace(/\.mp4$/, "")] })).sort((a, b) => b.name.localeCompare(a.name, "en", { numeric: true }));
+    vidsLoaded = true; renderVids();
+  } catch(e){ /* offline */ }
+}
+async function fetchRaw(path){
+  const c = cfg();
+  const r = await gh(`/repos/${c.owner}/${c.repo}/contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(store.get("branch", "main"))}`, { headers: { "Accept": "application/vnd.github.raw+json" } });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.blob();
+}
+function saveBlob(blob, name){
+  const u = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+function vidCard(v){
+  const el = document.createElement("div"); el.className = "run";
+  const row = document.createElement("div"); row.className = "vid";
+  row.innerHTML = '<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>';
+  const inn = document.createElement("div"); inn.className = "in";
+  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = v.name.replace(/_\d{8}-\d{6}\.mp4$/, "").replace(/\.mp4$/, "");
+  const d = vidDate(v.name), meta = document.createElement("div"); meta.className = "meta";
+  meta.textContent = (d ? ago(d.toISOString()) + " · " : "") + t("mb", (v.size / 1048576).toFixed(1));
+  inn.append(nm, meta); row.appendChild(inn); el.appendChild(row);
+  const acts = document.createElement("div"); acts.className = "vacts"; el.appendChild(acts);
+  const st = document.createElement("div"); st.className = "msg"; st.style.margin = "8px 0 0"; el.appendChild(st);
+  let cache = null;
+  const get = async () => { if (!cache) { msg(st, t("loading")); cache = await fetchRaw(v.path); msg(st, ""); } return cache; };
+  const mk = (txt, pri, fn) => { const b = document.createElement("button"); b.className = "btn" + (pri ? " pri" : ""); b.textContent = txt;
+    b.onclick = async () => { b.disabled = true; try { await fn(); } catch(e){ msg(st, t("vid_err"), "bad"); } b.disabled = false; }; acts.appendChild(b); };
+  mk(t("play"), true, async () => { const b = await get(); const pv = $("pv"); pv.src = URL.createObjectURL(b); $("player").classList.add("on"); pv.play().catch(() => {}); });
+  mk(t("dl"), false, async () => { const b = await get(); saveBlob(b, v.name); msg(st, t("dl_done"), "ok"); });
+  if (navigator.share && navigator.canShare) mk(t("share"), false, async () => {
+    const b = await get(); const f = new File([b], v.name, { type: "video/mp4" });
+    if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else saveBlob(b, v.name); });
+  if (v.json) mk(t("info"), false, async () => { const b = await fetchRaw(v.json.path); saveBlob(b, v.json.name); });
+  return el;
+}
+function renderVids(err){
+  const box = $("vidBox"); box.innerHTML = "";
+  if (!ready()) { box.appendChild(emptyBox(t("e_setup1"))); return; }
+  if (err) { const d = document.createElement("div"); d.className = "msg bad"; d.textContent = err; box.appendChild(d); return; }
+  if (vids && vids.length) vids.forEach(v => box.appendChild(vidCard(v))); else box.appendChild(emptyBox(t("empty_vid")));
+}
+$("pclose").onclick = () => { $("player").classList.remove("on"); const pv = $("pv"); pv.pause(); pv.removeAttribute("src"); pv.load(); };
+
+/* ---------- runs ---------- */
+let runsCache = [], groupsCache = {}, timer = null;
 function label(run){
-  if (run.status === "completed") {
-    if (run.conclusion === "success") return ["তৈরি ✓", "ok"];
-    if (run.conclusion === "cancelled") return ["বাতিল", "warn"];
-    return ["ব্যর্থ", "bad"];
-  }
-  if (run.status === "in_progress") return ["তৈরি হচ্ছে…", "warn"];
-  return ["লাইনে", "warn"];
+  if (run.status === "completed") { if (run.conclusion === "success") return [t("st_ok"), "ok"]; if (run.conclusion === "cancelled") return [t("st_cancel"), "warn"]; return [t("st_bad"), "bad"]; }
+  return [run.status === "in_progress" ? t("st_run") : t("st_wait"), "warn"];
 }
 function ago(iso){
   const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-  if (m < 1) return "এইমাত্র"; if (m < 60) return m + " মিনিট আগে";
-  const h = Math.round(m / 60); return h < 24 ? h + " ঘণ্টা আগে" : Math.round(h / 24) + " দিন আগে";
+  if (m < 1) return t("ago_now"); if (m < 60) return t("ago_m", m);
+  const h = Math.round(m / 60); return h < 24 ? t("ago_h", h) : t("ago_d", Math.round(h / 24));
 }
 function stepInfo(jobs){
   const job = jobs && jobs[0]; if (!job) return null;
   const steps = (job.steps || []).filter(s => /^\d /.test(s.name));
-  const groups = [];                     // merge the two "0 Setup" steps
+  const groups = [];
   steps.forEach(s => {
-    const lab = (STEPS.find(([re]) => re.test(s.name)) || [0, s.name])[1];
-    const g = groups.find(x => x.lab === lab);
-    if (g) { g.items.push(s); } else groups.push({ lab, items: [s] });
+    const gi = STEP_RES.findIndex(re => re.test(s.name)); if (gi < 0) return;
+    let g = groups.find(x => x.gi === gi); if (!g) { g = { gi, items: [] }; groups.push(g); } g.items.push(s);
   });
   groups.forEach(g => {
-    g.done = g.items.every(i => i.status === "completed");
+    g.done = g.items.every(i => i.status === "completed" && i.conclusion !== "failure");
     g.running = g.items.some(i => i.status === "in_progress");
-    g.failed = g.items.find(i => i.conclusion === "failure");
+    g.failed = g.items.some(i => i.conclusion === "failure");
   });
   return groups;
 }
 async function loadJobs(run){
-  if (jobCache[run.id] && run.status === "completed") return jobCache[run.id];
+  if (groupsCache[run.id] && run.status === "completed") return groupsCache[run.id];
   const c = cfg();
-  try {
-    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/runs/${run.id}/jobs`);
-    if (!r.ok) return null;
-    const b = await r.json();
-    const g = stepInfo(b.jobs);
-    if (run.status === "completed") jobCache[run.id] = g;
-    return g;
-  } catch(e){ return null; }
+  try { const r = await gh(`/repos/${c.owner}/${c.repo}/actions/runs/${run.id}/jobs`); if (!r.ok) return null;
+    const g = stepInfo((await r.json()).jobs); if (run.status === "completed") groupsCache[run.id] = g; return g; } catch(e){ return null; }
+}
+function histFor(run){
+  const t0 = new Date(run.created_at).getTime();
+  return store.get("history", []).find(x => t0 >= x.t - 120000 && t0 <= x.t + 300000);
+}
+function runCard(run, groups, full){
+  const h = histFor(run), [txt, cls] = label(run);
+  const el = document.createElement("div"); el.className = "run";
+  const top = document.createElement("div"); top.className = "top";
+  const left = document.createElement("div");
+  const ttl = document.createElement("div"); ttl.className = "ttl";
+  ttl.textContent = h ? (h.name || (h.url ? h.url.replace(/^https?:\/\//, "") : h.job)) : t("video_n", run.run_number);
+  if (h && (h.type || h.mode !== "content")) { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = h.type ? TYPES()[h.type] : (h.mode === "trim" ? t("tag_trim") : t("tag_ad")); ttl.appendChild(tg); }
+  const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = ago(run.created_at);
+  left.append(ttl, meta);
+  const right = document.createElement("div"); right.style.textAlign = "right";
+  const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = txt; right.appendChild(p);
+  top.append(left, right); el.appendChild(top);
+  const total = 7;
+  if (full && groups && groups.length) {
+    const doneN = groups.filter(g => g.done).length, cur = groups.find(g => g.running);
+    const pr = document.createElement("div"); pr.className = "prog"; const bi = document.createElement("i");
+    bi.style.width = Math.round((doneN + (cur ? 0.5 : 0)) / total * 100) + "%"; pr.appendChild(bi); el.appendChild(pr);
+    const ul = document.createElement("ul"); ul.className = "steps";
+    for (let i = 0; i < total; i++) {
+      const g = groups.find(x => x.gi === i); const li = document.createElement("li"); const d = document.createElement("span"); d.className = "d";
+      if (g && g.failed) { li.className = "fail"; d.textContent = "✕"; } else if (g && g.running) { li.className = "cur"; } else if (g && g.done) { li.className = "done"; d.textContent = "✓"; }
+      li.append(d, document.createTextNode(t("steps")[i])); ul.appendChild(li);
+    }
+    el.appendChild(ul);
+  } else if (!full && run.status !== "completed") {
+    const cur = groups && groups.find(g => g.running);
+    if (cur) { const m2 = document.createElement("div"); m2.className = "meta"; m2.textContent = t("steps")[cur.gi]; el.appendChild(m2); }
+  }
+  if (run.status === "completed" && run.conclusion === "failure" && groups) {
+    const bad = groups.find(g => g.failed);
+    if (bad) { const n = document.createElement("div"); n.className = "note"; n.textContent = t("failed_at") + t("steps")[bad.gi] + "। " + (t("hints")[bad.gi] || ""); el.appendChild(n); }
+  }
+  const a = document.createElement("a"); a.className = "link"; a.href = run.html_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = t("open") + " →"; a.style.display = "inline-block"; a.style.marginTop = "10px";
+  el.appendChild(a);
+  return el;
+}
+function emptyBox(text){
+  const d = document.createElement("div"); d.className = "empty";
+  d.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>';
+  const s = document.createElement("div"); s.textContent = text; d.appendChild(s); return d;
+}
+function renderAll(){
+  const runs = runsCache, active = runs.filter(r => r.status !== "completed");
+  const rb = $("runBox"), hb = $("hisBox"); rb.innerHTML = ""; hb.innerHTML = "";
+  if (!ready()) { rb.appendChild(emptyBox(t("e_setup1"))); hb.appendChild(emptyBox(t("e_setup1"))); }
+  else {
+    if (!active.length) rb.appendChild(emptyBox(t("empty_run"))); else active.forEach(r => rb.appendChild(runCard(r, groupsCache[r.id], true)));
+    const done = runs.filter(r => r.status === "completed");
+    if (!done.length) hb.appendChild(emptyBox(t("empty_his"))); else done.forEach(r => hb.appendChild(runCard(r, groupsCache[r.id], false)));
+  }
+  const bd = $("runBadge"); bd.textContent = active.length; bd.classList.toggle("on", active.length > 0);
+  const week = runs.filter(r => r.conclusion === "success" && Date.now() - new Date(r.created_at).getTime() < 7 * 864e5).length;
+  $("heroBig").textContent = week ? t("hero_v", week) : t("hero_none");
+  $("heroSub").textContent = active.length ? t("hero_run", active.length) : "";
 }
 async function refresh(){
-  if (!ready()) return;
+  if (!ready()) { renderAll(); return; }
   const c = cfg();
   try {
-    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/runs?per_page=8`);
+    const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/runs?per_page=20`);
     const b = await r.json().catch(() => ({}));
-    if (!r.ok) { $("runs").innerHTML = ""; const d = document.createElement("div"); d.className = "msg bad"; d.textContent = errText(r, b); $("runs").appendChild(d); return; }
-    const hist = store.get("history", []);
-    const box = $("runs"); box.innerHTML = "";
-    if (!b.workflow_runs || !b.workflow_runs.length) { box.innerHTML = "<small>এখনো কিছু নেই।</small>"; }
-    let active = false;
-    const runs = (b.workflow_runs || []).slice(0, 6);
-    const groups = await Promise.all(runs.map(r => loadJobs(r)));
-    runs.forEach((run, ri) => {
-      const t0 = new Date(run.created_at).getTime();
-      const h = hist.find(x => t0 >= x.t - 120000 && t0 <= x.t + 300000);
-      const [txt, cls] = label(run);
-      if (run.status !== "completed") active = true;
-      const row = document.createElement("div"); row.className = "run";
-      const left = document.createElement("div");
-      const t = document.createElement("div"); t.className = "t"; t.textContent = h ? (h.name || h.url.replace(/^https?:\/\//, "")) : "ভিডিও #" + run.run_number;
-      if (h && h.type) { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = TYPES[h.type] || h.type; t.appendChild(tg); }
-      else if (h && h.mode === "ad") { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = "বিজ্ঞাপন"; t.appendChild(tg); }
-      const s = document.createElement("div"); s.className = "s"; s.textContent = ago(run.created_at);
-      left.append(t, s);
-      const g = groups[ri];
-      if (g && g.length) {
-        const total = g.length, doneN = g.filter(x => x.done).length, cur = g.find(x => x.running) || g.find(x => !x.done);
-        if (run.status !== "completed") {
-          const bar = document.createElement("div"); bar.className = "bar"; const bi = document.createElement("i"); bi.style.width = Math.round((doneN + (cur && cur.running ? 0.5 : 0)) / total * 100) + "%"; bar.appendChild(bi);
-          const st = document.createElement("div"); st.className = "step"; st.textContent = "এখন: " + (cur ? cur.lab : "শেষ") + " (" + Math.min(doneN + 1, total) + "/" + total + ")";
-          left.append(bar, st);
-        } else if (run.conclusion === "failure") {
-          const bad = g.find(x => x.failed);
-          if (bad) { const n = document.createElement("div"); n.className = "note"; n.textContent = "ব্যর্থ হয়েছে: " + bad.lab + " ধাপে। " + (HINTS[bad.lab] || ""); left.appendChild(n); }
-        }
-      }
-      const right = document.createElement("div"); right.style.textAlign = "right";
-      const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = txt;
-      const a = document.createElement("a"); a.href = run.html_url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "খুলুন"; a.style.display = "block"; a.style.marginTop = "4px"; a.style.fontSize = "14px";
-      right.append(p, a);
-      row.append(left, right); box.appendChild(row);
-    });
+    if (!r.ok) { $("runBox").innerHTML = ""; const d = document.createElement("div"); d.className = "msg bad"; d.textContent = errText(r, b); $("runBox").appendChild(d); return; }
+    const wasActive = runsCache.some(r => r.status !== "completed");
+    runsCache = b.workflow_runs || [];
+    await Promise.all(runsCache.slice(0, 8).map(async r => { groupsCache[r.id] = await loadJobs(r); }));
+    renderAll();
+    if (wasActive && !runsCache.some(r => r.status !== "completed")) setTimeout(loadVids, 2500);
     clearTimeout(timer);
-    if (active) timer = setTimeout(refresh, 12000);
+    if (runsCache.some(r => r.status !== "completed")) timer = setTimeout(refresh, 10000);
   } catch(e){ /* offline: keep what is shown */ }
 }
-$("refresh").onclick = refresh;
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-loadForm(); refresh();
+loadForm(); applyLang(); refresh();
 </script>
 </body>
 </html>
