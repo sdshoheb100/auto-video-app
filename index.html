@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#123f3a">
+<meta name="theme-color" content="#241c63">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,26 +12,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>অটো ভিডিও স্টুডিও</title>
 <style>
-:root{--bg:#f3f5f4;--card:#fff;--ink:#0f1f1c;--muted:#5f726d;--line:#e1e8e6;--brand:#0f766e;--brand-d:#123f3a;--chip:#e0efec;--chip-ink:#0b5a53;--bad:#c0392b;--bad-bg:#fbeceb;--warn:#a85d00;--warn-bg:#fff3e0;--ok:#0f766e;--ok-bg:#e0efec;--shadow:0 1px 2px rgba(18,63,58,.06),0 6px 20px rgba(18,63,58,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0c1513;--card:#142220;--ink:#e8f1ef;--muted:#9bb0ab;--line:#24383a;--brand:#2fb5a7;--brand-d:#0d2e2a;--chip:#18403c;--chip-ink:#9be3d9;--bad:#ff8a80;--bad-bg:#3a1f1d;--warn:#ffc266;--warn-bg:#3a2c12;--ok:#5fd6c8;--ok-bg:#16413c;--shadow:none}}
+:root{--bg:#f4f3fb;--card:#fff;--ink:#1a1640;--muted:#6a6794;--line:#e6e3f5;--brand:#5b4bdb;--brand-d:#241c63;--brand-g:linear-gradient(135deg,#6c5ce7,#4a3bd0);--acc:#ff7a59;--chip:#ece9ff;--chip-ink:#3b2fb0;--bad:#c0392b;--bad-bg:#fbeceb;--warn:#a85d00;--warn-bg:#fff3e0;--ok:#0f8a6c;--ok-bg:#dff5ee;--shadow:0 1px 2px rgba(36,28,99,.06),0 8px 24px rgba(36,28,99,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0c1f;--card:#1a1736;--ink:#efedff;--muted:#a4a0cf;--line:#2c2859;--brand:#8b7dff;--brand-d:#2a2370;--brand-g:linear-gradient(135deg,#8b7dff,#5b4bdb);--acc:#ff9272;--chip:#2b2757;--chip-ink:#d2ccff;--bad:#ff8a80;--bad-bg:#3a1f1d;--warn:#ffc266;--warn-bg:#3a2c12;--ok:#5fe0b8;--ok-bg:#12372f;--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .app{max-width:560px;margin:0 auto;padding:0 16px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 0 10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.2px}
-.logo{width:34px;height:34px;border-radius:10px;background:var(--brand-d);display:grid;place-items:center}
-.logo svg{width:18px;height:18px;fill:#e0efec}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--brand-g);display:grid;place-items:center;box-shadow:0 6px 14px color-mix(in srgb,var(--brand) 40%,transparent)}
+.logo svg{width:18px;height:18px;fill:#fff}
 .lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
 .lang button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--brand-d);color:#e0efec}
+.lang button[aria-pressed=true]{background:var(--brand-g);color:#fff}
 .page{display:none;animation:in .25s ease}
 .page.on{display:block}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hero{background:var(--brand-d);color:#e8f6f3;border-radius:22px;padding:18px 20px;margin:4px 0 16px}
-.hero small{color:#9ccbc4;font-size:13px}
+.hero{background:linear-gradient(135deg,#241c63 0%,#4a3bd0 62%,#ff7a59 150%);color:#fff;border-radius:24px;padding:20px 22px;margin:4px 0 16px;box-shadow:0 14px 30px rgba(74,59,208,.28)}
+.hero small{color:#d9d3ff;font-size:13px}
 .hero .big{font-size:34px;font-weight:700;line-height:1.2;margin:2px 0 4px}
-.hero .sub{font-size:13px;color:#9ccbc4}
+.hero .sub{font-size:13px;color:#d9d3ff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
 .card h3{margin:0 0 2px;font-size:16px}
 .hint{font-size:13px;color:var(--muted);margin:0 0 10px}
@@ -42,7 +42,8 @@ textarea{min-height:76px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:12px;cursor:pointer;line-height:1.25}
-.seg button[aria-pressed=true]{background:var(--brand-d);color:#e8f6f3;box-shadow:var(--shadow)}
+.seg button[aria-pressed=true]{background:var(--brand-g);color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--brand) 35%,transparent)}
+.seg button{transition:transform .12s,background .2s}.seg button:active{transform:scale(.96)}
 .seg small{display:block;font-weight:400;font-size:11px;opacity:.8}
 .pick{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .pickbtn{display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--brand);color:var(--brand);background:transparent;border-radius:14px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer}
@@ -51,11 +52,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 .th{position:relative;width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--chip);display:grid;place-items:center;font-size:11px;color:var(--chip-ink);text-align:center}
 .th img{width:100%;height:100%;object-fit:cover}
 .th b{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:13px;line-height:20px;text-align:center;cursor:pointer}
-.go{width:100%;border:0;border-radius:18px;background:var(--brand);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:16px;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 35%,transparent)}
+.go{width:100%;border:0;border-radius:20px;background:var(--brand-g);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 26px color-mix(in srgb,var(--brand) 40%,transparent);transition:transform .12s,box-shadow .2s}
+.go svg{width:22px;height:22px}
 .go:disabled{opacity:.55}
-.go:active{transform:scale(.99)}
-.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:10px 14px;border-radius:12px;cursor:pointer}
-.btn.pri{background:var(--brand-d);color:#e8f6f3;border-color:var(--brand-d)}
+.go:active{transform:scale(.975);box-shadow:0 5px 12px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:14px;padding:10px 16px;border-radius:99px;cursor:pointer;transition:transform .12s,box-shadow .2s;box-shadow:0 1px 2px rgba(36,28,99,.05)}
+.btn svg{width:17px;height:17px}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:var(--brand-g);color:#fff;border-color:transparent;box-shadow:0 8px 18px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn:disabled{opacity:.55}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .msg{font-size:14px;margin-top:10px;min-height:20px;border-radius:12px}
 .msg.ok{color:var(--ok)}.msg.bad{color:var(--bad);background:var(--bad-bg);padding:10px 12px}.msg.warn{color:var(--warn);background:var(--warn-bg);padding:10px 12px}
@@ -68,7 +73,7 @@ details summary{cursor:pointer;color:var(--brand);font-weight:600;padding:6px 0}
 .pill.ok{background:var(--ok-bg);color:var(--ok)}.pill.bad{background:var(--bad-bg);color:var(--bad)}.pill.warn{background:var(--warn-bg);color:var(--warn)}
 .tag{font-size:11px;font-weight:600;background:var(--chip);color:var(--chip-ink);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:middle}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 10px}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),#34d3c1);border-radius:99px;transition:width .6s}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--acc));border-radius:99px;transition:width .6s}
 .steps{list-style:none;margin:0;padding:0}
 .steps li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);padding:5px 0}
 .steps .d{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;line-height:1}
@@ -102,6 +107,50 @@ nav.tabs span.ic{padding:3px 16px;display:grid;place-items:center;transition:bac
 .vacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .vacts .btn{padding:8px 12px;font-size:13px}
 ol.help{padding-left:20px;margin:6px 0;font-size:14px;color:var(--muted)}
+.ic{display:inline-flex;vertical-align:middle}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card h3{display:flex;align-items:center;gap:8px}
+.card h3 svg.i{color:var(--brand);width:19px;height:19px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;border-radius:18px;padding:12px 12px 11px;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.tile:active{transform:scale(.97)}
+.tile .ti{width:38px;height:38px;border-radius:12px;background:var(--chip);color:var(--chip-ink);display:grid;place-items:center}
+.tile .ti svg{width:21px;height:21px}
+.tile b{font-size:15px;line-height:1.2}.tile small{font-size:12px;color:var(--muted);line-height:1.25}
+.tile[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+.tile[aria-pressed=true] .ti{background:var(--brand-g);color:#fff}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:2px}
+.seg button svg.i{width:20px;height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chipb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 13px;border-radius:99px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+.chipb:active{transform:scale(.95)}
+.chipb[aria-pressed=true]{background:var(--brand-g);border-color:transparent;color:#fff;box-shadow:0 6px 14px color-mix(in srgb,var(--brand) 30%,transparent)}
+.chipb .em{font-size:17px;line-height:1}
+.lbl{display:flex;align-items:center;gap:6px}
+label.f svg.i{width:15px;height:15px;color:var(--brand)}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(10,8,30,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:28px 28px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.9,.25,1);box-shadow:0 -14px 40px rgba(10,8,30,.3);max-height:86vh;overflow:auto}
+.sheet.on{transform:none}
+.sheet .grab{width:42px;height:5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+.sheet .rows{display:grid;gap:2px;margin-bottom:14px}
+.sheet .r{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line)}
+.sheet .r:last-child{border-bottom:0}
+.sheet .r svg.i{color:var(--brand);margin-top:2px}
+.sheet .r .k{font-size:12px;color:var(--muted);line-height:1.2}.sheet .r .v{font-weight:600;word-break:break-word;line-height:1.35}
+.sheet .acts{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.sheet .acts .btn{padding:14px;font-size:16px}
+.est{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:2px 0 12px}
+.masked{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;letter-spacing:3px;color:var(--muted)}
+.masked svg.i{color:var(--ok)}
+.lock{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#1b1450,#4a3bd0);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;padding:24px;text-align:center}
+.lock.on{display:flex}
+.lock input{max-width:240px;text-align:center;font-size:26px;letter-spacing:10px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.lock .e{min-height:22px;color:#ffd0c4;font-size:14px}
+.vid .ico{background:var(--brand-g)!important}.vid .ico svg{stroke:#fff!important}
+.vtag{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--chip);color:var(--chip-ink);margin-left:6px;vertical-align:middle}
+.score .sl{display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -119,75 +168,88 @@ ol.help{padding-left:20px;margin:6px 0;font-size:14px;color:var(--muted)}
       <div class="sub" id="heroSub"></div>
     </div>
 
-    <div class="card">
-      <h3 data-t="kind"></h3>
+    <div class="card" id="outCard">
+      <h3><span data-ic="sparkles"></span><span data-t="out_t"></span></h3>
+      <div class="tiles" id="outSeg">
+        <button class="tile" data-v="video" aria-pressed="true"><span class="ti" data-ic="film"></span><b data-t="o_video"></b><small data-t="o_video_s"></small></button>
+        <button class="tile" data-v="voice" aria-pressed="false"><span class="ti" data-ic="mic"></span><b data-t="o_voice"></b><small data-t="o_voice_s"></small></button>
+        <button class="tile" data-v="silent" aria-pressed="false"><span class="ti" data-ic="mute"></span><b data-t="o_silent"></b><small data-t="o_silent_s"></small></button>
+        <button class="tile" data-v="script" aria-pressed="false"><span class="ti" data-ic="doc"></span><b data-t="o_script"></b><small data-t="o_script_s"></small></button>
+      </div>
+    </div>
+
+    <div class="card" id="scriptCard" style="display:none">
+      <h3><span data-ic="doc"></span><span data-t="scr_t"></span><span class="opt" id="scrOpt" data-t="optional"></span></h3>
+      <p class="hint" id="scrHint"></p>
+      <textarea id="scriptText" style="min-height:140px" data-ph="scr_ph"></textarea>
+      <div class="hint" style="margin:6px 0 0" id="scrCount"></div>
+    </div>
+
+    <div class="card" id="kindCard">
+      <h3><span data-ic="grid"></span><span data-t="kind"></span></h3>
       <div class="seg" id="modeSeg">
-        <button data-v="content" aria-pressed="true"><span data-t="m_content"></span><small data-t="m_content_s"></small></button>
-        <button data-v="ad" aria-pressed="false"><span data-t="m_ad"></span><small data-t="m_ad_s"></small></button>
-        <button data-v="trim" aria-pressed="false"><span data-t="m_trim"></span><small data-t="m_trim_s"></small></button>
+        <button data-v="content" aria-pressed="true"><span data-ic="smile"></span><span data-t="m_content"></span><small data-t="m_content_s"></small></button>
+        <button data-v="ad" aria-pressed="false"><span data-ic="tag"></span><span data-t="m_ad"></span><small data-t="m_ad_s"></small></button>
+        <button data-v="trim" aria-pressed="false"><span data-ic="scissors"></span><span data-t="m_trim"></span><small data-t="m_trim_s"></small></button>
       </div>
       <div id="typeBox">
-        <label class="f" for="type" data-t="style"></label>
-        <select id="type">
-          <option value="rotate" data-t="s_rotate"></option><option value="auto" data-t="s_auto"></option>
-          <option value="funny" data-t="s_funny"></option><option value="compare" data-t="s_compare"></option>
-          <option value="curious" data-t="s_curious"></option><option value="fact" data-t="s_fact"></option><option value="tip" data-t="s_tip"></option>
-          <option value="surprise" data-t="s_surprise"></option><option value="emotional" data-t="s_emotional"></option><option value="vote" data-t="s_vote"></option><option value="mystery" data-t="s_mystery"></option><option value="problem" data-t="s_problem"></option>
-        </select>
+        <label class="f lbl" data-t2="style"><span data-ic="wand"></span><span data-t="style"></span></label>
+        <div class="chips" id="typeChips"></div>
+        <select id="type" style="display:none"><option value="rotate"></option><option value="auto"></option><option value="funny"></option><option value="compare"></option><option value="curious"></option><option value="fact"></option><option value="tip"></option><option value="surprise"></option><option value="emotional"></option><option value="vote"></option><option value="mystery"></option><option value="problem"></option></select>
       </div>
     </div>
 
     <div class="card">
-      <h3><span data-t="src"></span><span class="opt" data-t="optional"></span></h3>
+      <h3><span data-ic="link"></span><span data-t="src"></span><span class="opt" data-t="optional"></span></h3>
       <p class="hint" data-t="src_h"></p>
-      <label class="f" for="url" data-t="link"></label>
+      <label class="f lbl" for="url"><span data-ic="link"></span><span data-t="link"></span></label>
       <input id="url" type="url" inputmode="url" autocapitalize="off" autocomplete="off" data-ph="link_ph">
-      <label class="f" data-t="photos"></label>
+      <label class="f lbl"><span data-ic="image"></span><span data-t="photos"></span></label>
       <div class="pick">
         <button class="pickbtn" id="photoBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><span data-t="add_photos"></span></button>
         <button class="pickbtn" id="videoBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3"/></svg><span data-t="add_video"></span></button>
       </div>
       <input id="photoIn" type="file" accept="image/*" multiple hidden>
-      <input id="videoIn" type="file" accept="video/*" hidden>
+      <input id="videoIn" type="file" accept="video/*" multiple hidden>
       <div class="thumbs" id="thumbs"></div>
-      <label class="f" for="links" data-t="links"></label>
+      <label class="f lbl" for="links"><span data-ic="clip"></span><span data-t="links"></span></label>
       <textarea id="links" autocapitalize="off" data-ph="links_ph"></textarea>
       <p class="hint" style="margin:6px 0 0" data-t="links_h"></p>
     </div>
 
     <div class="card">
-      <h3><span data-t="details"></span><span class="opt" data-t="optional"></span></h3>
-      <label class="f" for="name" data-t="pname"></label>
+      <h3><span data-ic="sliders"></span><span data-t="details"></span><span class="opt" data-t="optional"></span></h3>
+      <label class="f lbl" for="name"><span data-ic="box"></span><span data-t="pname"></span></label>
       <input id="name" data-ph="pname_ph">
       <div id="voiceBox">
-        <label class="f" data-t="voice"></label>
+        <label class="f lbl"><span data-ic="mic"></span><span data-t="voice"></span></label>
         <div class="seg" id="voiceSeg">
           <button data-v="female" aria-pressed="true" data-t="v_female"></button>
           <button data-v="male" aria-pressed="false" data-t="v_male"></button>
         </div>
       </div>
       <details id="moreBox" style="margin-top:8px">
-        <summary data-t="more"></summary>
+        <summary><span data-ic="more"></span> <span data-t="more"></span></summary>
         <div id="contentOpts">
           <div class="row2">
-            <div><label class="f" for="music" data-t="music"></label>
+            <div><label class="f lbl" for="music"><span data-ic="music"></span><span data-t="music"></span></label>
               <select id="music"><option value="auto" data-t="auto"></option><option value="tech">Tech</option><option value="energetic">Energetic</option><option value="warm">Warm</option><option value="premium">Premium</option><option value="playful">Playful</option><option value="off" data-t="off"></option></select></div>
-            <div><label class="f" for="character" data-t="char"></label>
+            <div><label class="f lbl" for="char"><span data-ic="user"></span><span data-t="char"></span></label>
               <select id="character"><option value="auto" data-t="auto"></option><option value="always" data-t="c_always"></option><option value="robot" data-t="c_robot"></option><option value="girl" data-t="c_girl"></option><option value="boy" data-t="c_boy"></option><option value="green" data-t="c_green"></option><option value="school" data-t="c_school"></option><option value="off" data-t="c_off"></option></select></div>
           </div>
           <div class="row2">
-            <div><label class="f" for="stylev" data-t="look"></label>
+            <div><label class="f lbl" for="stylev"><span data-ic="palette"></span><span data-t="look"></span></label>
               <select id="stylev"><option value="motion" data-t="l_motion"></option><option value="classic" data-t="l_classic"></option></select></div>
-            <div><label class="f" for="engine" data-t="engine"></label>
+            <div><label class="f lbl" for="engine"><span data-ic="mic"></span><span data-t="engine"></span></label>
               <select id="engine"><option value="gemini" data-t="e_gemini"></option><option value="edge" data-t="e_edge"></option></select></div>
           </div>
-          <label class="f" for="theme" data-t="theme"></label>
+          <label class="f lbl" for="theme"><span data-ic="palette"></span><span data-t="theme"></span></label>
           <select id="theme"><option value="auto" data-t="auto"></option><option value="frost" data-t="t_frost"></option><option value="gold" data-t="t_gold"></option><option value="vivid" data-t="t_vivid"></option><option value="warm" data-t="t_warm"></option></select>
         </div>
       </details>
     </div>
 
-    <button class="go" id="go" data-t="make"></button>
+    <button class="go" id="go"><span data-ic="play"></span><span id="goTxt" data-t="make"></span></button>
     <div class="msg" id="goMsg"></div>
   </section>
 
@@ -218,23 +280,45 @@ ol.help{padding-left:20px;margin:6px 0;font-size:14px;color:var(--muted)}
   <section class="page" id="p-set">
     <h2 style="margin:6px 0 12px;font-size:20px" data-t="tab_set"></h2>
     <div class="card">
-      <label class="f" for="owner" data-t="owner"></label>
+      <label class="f lbl" for="owner"><span data-ic="user"></span><span data-t="owner"></span></label>
       <input id="owner" autocapitalize="off" autocomplete="off" data-ph="owner_ph">
       <label class="f" for="repo" data-t="repo"></label>
       <input id="repo" autocapitalize="off" autocomplete="off" value="auto-video">
-      <label class="f" for="token" data-t="token"></label>
+      <label class="f lbl" for="token"><span data-ic="key"></span><span data-t="token"></span></label>
+      <div class="masked" id="tokMask"><span data-ic="check"></span><span>••••••••••••</span><span style="letter-spacing:0;margin-left:auto"><button class="btn" id="tokChange" type="button" data-t="tok_change"></button></span></div>
       <input id="token" type="password" autocapitalize="off" autocomplete="off" placeholder="github_pat_...">
       <div class="row2" style="margin-top:14px">
-        <button class="btn pri" id="saveBtn" data-t="save"></button>
-        <button class="btn" id="clearBtn" data-t="clear"></button>
+        <button class="btn pri" id="saveBtn"><span data-ic="check"></span><span data-t="save"></span></button>
+        <button class="btn" id="clearBtn"><span data-ic="trash"></span><span data-t="clear"></span></button>
       </div>
       <div class="msg" id="setupMsg"></div>
       <details style="margin-top:6px"><summary data-t="tok_how"></summary>
         <ol class="help" id="tokHelp"></ol>
       </details>
     </div>
+    <div class="card">
+      <h3><span data-ic="lock"></span><span data-t="pin_t"></span><span class="opt" data-t="optional"></span></h3>
+      <p class="hint" data-t="pin_h"></p>
+      <input id="pinNew" type="password" inputmode="numeric" maxlength="8" autocomplete="off" data-ph="pin_ph">
+      <div class="row2" style="margin-top:12px"><button class="btn pri" id="pinSave"><span data-ic="lock"></span><span data-t="pin_set"></span></button><button class="btn" id="pinOff"><span data-ic="unlock"></span><span data-t="pin_off"></span></button></div>
+      <div class="msg" id="pinMsg"></div>
+    </div>
   </section>
   <div class="ver" id="ver"></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <h3><span data-ic="check"></span><span data-t="sh_t"></span></h3>
+  <div class="rows" id="shRows"></div>
+  <div class="est"><span data-ic="clock"></span><span id="shEst"></span></div>
+  <div class="acts"><button class="btn" id="shNo"><span data-ic="edit"></span><span data-t="sh_no"></span></button><button class="btn pri" id="shYes"><span data-ic="play"></span><span data-t="sh_yes"></span></button></div>
+</div>
+<div class="lock" id="lock">
+  <span data-ic="lockbig"></span>
+  <div style="font-size:20px;font-weight:700" data-t="lock_t"></div>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+  <div class="e" id="pinErr"></div>
+</div>
 <div id="player" style="display:none;position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.82);align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px">
   <video id="pv" controls playsinline style="max-width:100%;max-height:78vh;border-radius:16px;background:#000"></video>
   <button class="btn" id="pclose" data-t="close"></button>
@@ -257,18 +341,62 @@ const store = {
 };
 const API = window.GH_API || "https://api.github.com";
 const WORKFLOW = "make-video.yml";
-const APP_VER = "2.4";
+const APP_VER = "2.5";
 const MAX_UPLOAD = 24 * 1024 * 1024;
+
+/* ---------- icons ---------- */
+const ICO = {
+ sparkles:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ mute:'<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ grid:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+ smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.5h.01M15 9.5h.01"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+ wand:'<path d="m5 19 9-9"/><path d="m13 7 4 4"/><path d="M17 3v3M15.5 4.5h3M20 9v2M19 10h2"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/>',
+ clip:'<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+ more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+ play:'<path d="M8 5v14l11-7z"/>',
+ download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ lockbig:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>'
+};
+const ic = n => '<svg class="i" viewBox="0 0 24 24"' + (n === "play" ? ' style="fill:currentColor;stroke:none"' : "") + '>' + (ICO[n] || "") + '</svg>';
+function hydrateIcons(root){ (root || document).querySelectorAll("[data-ic]").forEach(el => { if (!el.dataset.done) { el.innerHTML = ic(el.dataset.ic); el.dataset.done = 1; el.classList.add("ic"); } }); }
+const TYPE_EMO = { rotate:"🔄", auto:"🤖", funny:"😂", compare:"⚖️", curious:"🤔", fact:"🤯", tip:"💡", surprise:"🎁", emotional:"💛", vote:"🗳️", mystery:"🕵️", problem:"🛠️" };
 
 /* ---------- language ---------- */
 const L = {
  bn: {
   myvids:"আমার ভিডিও", runs_t:"কাজের তালিকা", play:"দেখুন", dl:"ডাউনলোড", share:"শেয়ার", info:"তথ্য (JSON)", close:"বন্ধ", loading:"আনছি…", dl_done:"নামানো হয়েছে ✓", empty_vid:"এখনো কোনো ভিডিও জমা হয়নি। ভিডিও তৈরি শেষ হলে এখানে আসবে (শেষ ১৫টা থাকে)।", vid_err:"ভিডিও আনা যায়নি। টোকেনে Contents: Read ও make-video.yml এর v2.2 ঠিক আছে কি না দেখুন।", mb:n=>n+" MB",
-  appname:"অটো ভিডিও স্টুডিও", hero_s:"গত ৭ দিনে তৈরি", hero_v:n=>n+"টা ভিডিও", hero_none:"এখনো কোনো ভিডিও নেই", hero_run:n=>n+"টা চলছে",
+  appname:"অটো ভিডিও স্টুডিও", out_t:"কী বানাবেন?", o_video:"ভয়েস + ভিডিও", o_video_s:"পুরো ভিডিও", o_voice:"শুধু ভয়েস", o_voice_s:"অডিও ফাইল", o_silent:"ভয়েস ছাড়া", o_silent_s:"নিজে ভয়েস দেবেন", o_script:"আমার স্ক্রিপ্ট", o_script_s:"লেখা থেকে ভয়েস ও ভিডিও",
+  scr_t:"বাংলা স্ক্রিপ্ট", scr_ph:"এখানে আপনার বাংলা লেখা দিন। প্রতি বাক্য বা অনুচ্ছেদ একটা দৃশ্য হবে। প্রথমটা হুক, শেষটা অর্ডার/কমেন্টের আহ্বান।", scr_h_v:"না দিলে অ্যাপ নিজে স্ক্রিপ্ট লিখে ভয়েস বানাবে (তখন ছবি/লিংক লাগবে)। দিলে ছবি ছাড়াই শুধু ভয়েস হবে।", scr_h_s:"এই লেখা থেকেই ভয়েস বানিয়ে ভিডিও হবে। এআই স্ক্রিপ্ট লিখবে না। অন্তত একটা ছবি বা ভিডিও দিন।", scr_count:(w,p)=>w+" শব্দ · "+p+" দৃশ্য (আনুমানিক)",
+  sh_t:"ভিডিও বানানোর আগে দেখে নিন", sh_no:"বদলাবো", sh_yes:"শুরু করো", sh_est:"সাধারণত ২–৫ মিনিট লাগে। শেষ হলে ইতিহাসে আসবে।", sh_est_v:"সাধারণত ১–২ মিনিট লাগে।",
+  sk_out:"ধরন", sk_style:"ঢং", sk_src:"উৎস", sk_script:"স্ক্রিপ্ট", sk_voice:"ভয়েস", sk_char:"ক্যারেক্টার", sk_music:"মিউজিক", sk_name:"নাম", none_:"কিছু নেই", sk_own:"আপনার লেখা", sk_ai:"এআই লিখবে", sk_nov:"ভয়েস থাকবে না",
+  n_photos:n=>n+"টা ছবি", n_videos:n=>n+"টা ভিডিও", n_links:n=>n+"টা লিংক", has_url:"স্টোরের লিংক", rotate_note:"অ্যাপ বেছে দেবে",
+  tok_change:"বদলান", lock_t:"পিন দিন", pin_t:"অ্যাপ লক (পিন)", pin_h:"পিন দিলে অ্যাপ খুলতে পিন লাগবে। এটা সাধারণ হাত থেকে বাঁচায়; টোকেন ফোনের ব্রাউজারেই থাকে।", pin_ph:"৪–৮ সংখ্যার পিন", pin_set:"পিন বসান", pin_off:"পিন বন্ধ", pin_saved:"পিন বসানো হয়েছে ✓", pin_removed:"পিন বন্ধ করা হয়েছে।", pin_bad:"৪ থেকে ৮টা সংখ্যা দিন।", pin_wrong:"পিন ঠিক নয়",
+  e_script:"আপনার বাংলা স্ক্রিপ্ট লিখুন।", make_voice:"ভয়েস বানাও", tag_voice:"অডিও", tag_silent:"ভয়েস ছাড়া", when:"সময়", hero_s:"গত ৭ দিনে তৈরি", hero_v:n=>n+"টা ভিডিও", hero_none:"এখনো কোনো ভিডিও নেই", hero_run:n=>n+"টা চলছে",
   kind:"ভিডিওর ধরন", m_content:"কনটেন্ট", m_content_s:"মজা ও এনগেজমেন্ট", m_ad:"বিজ্ঞাপন", m_ad_s:"বিক্রির জন্য", m_trim:"ছাঁটাই", m_trim_s:"লম্বা ভিডিও ছোট",
   style:"কনটেন্টের ঢং", s_rotate:"অ্যাপ ঘুরিয়ে বাছুক (সুপারিশ)", s_auto:"এআই প্রোডাক্ট দেখে বাছুক", s_funny:"মজার স্কিট", s_compare:"তুলনা", s_curious:"কৌতূহল", s_fact:"অবাক-করা তথ্য", s_tip:"কাজের টিপস", s_surprise:"হঠাৎ চমক", s_emotional:"আবেগের গল্প", s_vote:"ভোট/চ্যালেঞ্জ", s_mystery:"রহস্য", s_problem:"সমস্যা-সমাধান",
   src:"মিডিয়ার উৎস", optional:"ঐচ্ছিক", src_h:"তিনটার যেকোনো একটা বা সবগুলো দিতে পারেন। কিছু না দিলে ভিডিও হবে না।",
-  link:"প্রোডাক্টের লিংক (আপনার নিজের স্টোর)", link_ph:"https://techerabd.storeline.io/product/...", photos:"ছবি ও ভিডিও আপলোড",
+  link:"প্রোডাক্টের লিংক (আপনার নিজের স্টোর)", link_ph:"লিংক দিন", photos:"ছবি ও ভিডিও আপলোড",
   add_photos:"ছবি", add_video:"ভিডিও", links:"ছবি/ভিডিওর লিংক", links_ph:"প্রতি লাইনে একটা: সরাসরি লিংক বা গুগল ড্রাইভ শেয়ার লিংক",
   links_h:"বড় ভিডিও (২৪ MB এর বেশি) গুগল ড্রাইভে তুলে 'লিংকওয়ালা সবাই দেখতে পারবে' করে লিংক এখানে দিন।",
   details:"বিস্তারিত", pname:"প্রোডাক্টের নাম", pname_ph:"যেমন: হোকো W35 হেডফোন", voice:"ভয়েস", v_female:"নারী", v_male:"পুরুষ",
@@ -299,11 +427,17 @@ const L = {
  },
  en: {
   myvids:"My videos", runs_t:"Job list", play:"Play", dl:"Download", share:"Share", info:"Info (JSON)", close:"Close", loading:"Loading…", dl_done:"Downloaded ✓", empty_vid:"No videos saved yet. They appear here when a video is done (the latest 15 are kept).", vid_err:"Could not load the video. Check the token has Contents: Read and the v2.2 make-video.yml is in place.", mb:n=>n+" MB",
-  appname:"Auto Video Studio", hero_s:"Made in the last 7 days", hero_v:n=>n+(n===1?" video":" videos"), hero_none:"No videos yet", hero_run:n=>n+" running",
+  appname:"Auto Video Studio", out_t:"What do you want?", o_video:"Voice + video", o_video_s:"full video", o_voice:"Voice only", o_voice_s:"audio file", o_silent:"No voice", o_silent_s:"you add your own", o_script:"My script", o_script_s:"voice & video from your text",
+  scr_t:"Bangla script", scr_ph:"Paste your Bangla text here. Each sentence or paragraph becomes one scene. The first is the hook, the last is the order / comment call.", scr_h_v:"If empty, the app writes the script itself and makes the voice (then you need photos / a link). If filled, you get only the voice, no pictures needed.", scr_h_s:"The voice and video are made from exactly this text. AI does not write a script. Give at least one photo or video.", scr_count:(w,p)=>w+" words · about "+p+" scenes",
+  sh_t:"Check before making", sh_no:"Edit", sh_yes:"Start", sh_est:"Usually 2–5 minutes. It appears in History when done.", sh_est_v:"Usually 1–2 minutes.",
+  sk_out:"Type", sk_style:"Style", sk_src:"Source", sk_script:"Script", sk_voice:"Voice", sk_char:"Character", sk_music:"Music", sk_name:"Name", none_:"none", sk_own:"Your text", sk_ai:"AI writes it", sk_nov:"No voice-over",
+  n_photos:n=>n+(n===1?" photo":" photos"), n_videos:n=>n+(n===1?" video":" videos"), n_links:n=>n+(n===1?" link":" links"), has_url:"store link", rotate_note:"the app picks",
+  tok_change:"Change", lock_t:"Enter PIN", pin_t:"App lock (PIN)", pin_h:"With a PIN the app asks for it on opening. It stops casual access only; the token stays in this phone's browser.", pin_ph:"4–8 digit PIN", pin_set:"Set PIN", pin_off:"Turn off", pin_saved:"PIN set ✓", pin_removed:"PIN turned off.", pin_bad:"Enter 4 to 8 digits.", pin_wrong:"Wrong PIN",
+  e_script:"Write your Bangla script.", make_voice:"Make voice", tag_voice:"Audio", tag_silent:"No voice", when:"Time", hero_s:"Made in the last 7 days", hero_v:n=>n+(n===1?" video":" videos"), hero_none:"No videos yet", hero_run:n=>n+" running",
   kind:"Video type", m_content:"Content", m_content_s:"fun & engagement", m_ad:"Ad", m_ad_s:"to sell", m_trim:"Trim", m_trim_s:"shorten a long video",
   style:"Content style", s_rotate:"Let the app rotate (recommended)", s_auto:"AI picks from the product", s_funny:"Funny skit", s_compare:"Comparison", s_curious:"Curiosity", s_fact:"Surprising fact", s_tip:"Useful tip", s_surprise:"Sudden twist", s_emotional:"Emotional story", s_vote:"Vote / challenge", s_mystery:"Mystery", s_problem:"Problem-solution",
   src:"Media source", optional:"optional", src_h:"Give any one of the three, or all. With nothing, no video can be made.",
-  link:"Product link (your own store)", link_ph:"https://techerabd.storeline.io/product/...", photos:"Upload photos & video",
+  link:"Product link (your own store)", link_ph:"Paste link", photos:"Upload photos & video",
   add_photos:"Photos", add_video:"Video", links:"Photo / video links", links_ph:"One per line: direct link or Google Drive share link",
   links_h:"For big videos (over 24 MB) upload to Google Drive, set 'Anyone with the link can view' and paste the link here.",
   details:"Details", pname:"Product name", pname_ph:"e.g. Hoco W35 headphone", voice:"Voice", v_female:"Female", v_male:"Male",
@@ -342,6 +476,7 @@ function applyLang(){
   $("lbn").setAttribute("aria-pressed", lang === "bn"); $("len").setAttribute("aria-pressed", lang === "en");
   $("tokHelp").innerHTML = ""; t("tok").forEach(x => { const li = document.createElement("li"); li.textContent = x; $("tokHelp").appendChild(li); });
   $("ver").textContent = t("appname") + " " + APP_VER;
+  hydrateIcons(); renderTypeChips(); syncMode(); scrUpdate(); renderMaskState();
   renderScores(); renderAll(); renderVids();
 }
 $("lbn").onclick = () => { lang = "bn"; store.set("lang", lang); applyLang(); };
@@ -365,12 +500,44 @@ function segInit(id, key, cb){
   });
 }
 function setSeg(id, key, v){ seg[key] = v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v)); }
+seg.out = "video";
 function syncMode(){
-  $("typeBox").style.display = seg.mode === "content" ? "" : "none";
-  $("voiceBox").style.display = seg.mode === "trim" ? "none" : "";
+  const o = seg.out, vid = o === "video" || o === "silent" || o === "script";
+  $("kindCard").style.display = vid ? "" : "none";
+  $("typeBox").style.display = (seg.mode === "content" && vid) ? "" : "none";
+  $("voiceBox").style.display = (seg.mode === "trim" || o === "silent") ? "none" : "";
   $("contentOpts").style.display = seg.mode === "trim" ? "none" : "";
+  $("scriptCard").style.display = (o === "voice" || o === "script") ? "" : "none";
+  $("scrOpt").style.display = o === "voice" ? "" : "none";
+  $("scrHint").textContent = t(o === "script" ? "scr_h_s" : "scr_h_v");
+  $("goTxt").textContent = t(o === "voice" ? "make_voice" : "make");
+  $("kindCard").querySelector('#modeSeg button[data-v="trim"]').style.display = (o === "video" || o === "silent") ? "" : "none";
+  if (o === "script" && seg.mode === "trim") setSeg("modeSeg", "mode", "content");
+  if (o === "voice" && seg.mode === "trim") setSeg("modeSeg", "mode", "content");
 }
-segInit("modeSeg", "mode", syncMode); segInit("voiceSeg", "voice");
+function scrUpdate(){
+  const txt = $("scriptText").value.trim();
+  if (!txt) { $("scrCount").textContent = ""; return; }
+  const words = txt.split(/\s+/).length, parts = Math.min(6, Math.max(1, txt.split(/(?<=[।.!?])\s+|\n+/).filter(Boolean).length));
+  $("scrCount").textContent = t("scr_count", words, parts);
+}
+$("scriptText").oninput = scrUpdate;
+function outInit(){
+  $("outSeg").querySelectorAll(".tile").forEach(b => b.onclick = () => {
+    seg.out = b.dataset.v; $("outSeg").querySelectorAll(".tile").forEach(x => x.setAttribute("aria-pressed", x === b)); syncMode();
+  });
+}
+function renderTypeChips(){
+  const box = $("typeChips"); box.innerHTML = ""; const cur = $("type").value || "rotate";
+  const names = Object.assign({ rotate: t("s_rotate"), auto: t("s_auto") }, TYPES());
+  Object.keys(names).forEach(k => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chipb"; b.setAttribute("aria-pressed", k === cur);
+    b.innerHTML = '<span class="em">' + (TYPE_EMO[k] || "") + '</span>'; b.appendChild(document.createTextNode(names[k]));
+    b.onclick = () => { $("type").value = k; renderTypeChips(); };
+    box.appendChild(b);
+  });
+}
+segInit("modeSeg", "mode", syncMode); segInit("voiceSeg", "voice"); outInit();
 
 /* ---------- GitHub helpers ---------- */
 const TYPES = () => ({funny: t("s_funny"), compare: t("s_compare"), curious: t("s_curious"), fact: t("s_fact"), tip: t("s_tip"), surprise: t("s_surprise"), emotional: t("s_emotional"), vote: t("s_vote"), mystery: t("s_mystery"), problem: t("s_problem")});
@@ -391,7 +558,7 @@ function errText(r, body){
 function slug(u){ return (u || "").replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop().replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 50).replace(/^-+|-+$/g, ""); }
 
 /* ---------- uploads ---------- */
-let photos = [], video = null;
+let photos = [], videos = [];
 function renderThumbs(){
   const box = $("thumbs"); box.innerHTML = "";
   photos.forEach((f, i) => {
@@ -399,12 +566,12 @@ function renderThumbs(){
     const im = document.createElement("img"); im.alt = ""; im.src = URL.createObjectURL(f); d.appendChild(im);
     const x = document.createElement("b"); x.textContent = "×"; x.onclick = () => { photos.splice(i, 1); renderThumbs(); }; d.appendChild(x); box.appendChild(d);
   });
-  if (video) { const d = document.createElement("div"); d.className = "th"; d.textContent = "🎬 " + video.name.slice(0, 14);
-    const x = document.createElement("b"); x.textContent = "×"; x.onclick = () => { video = null; renderThumbs(); }; d.appendChild(x); box.appendChild(d); }
+  videos.forEach((v, i) => { const d = document.createElement("div"); d.className = "th"; d.textContent = "🎬 " + v.name.slice(0, 12);
+    const x = document.createElement("b"); x.textContent = "×"; x.onclick = () => { videos.splice(i, 1); renderThumbs(); }; d.appendChild(x); box.appendChild(d); });
 }
 $("photoBtn").onclick = () => $("photoIn").click(); $("videoBtn").onclick = () => $("videoIn").click();
-$("photoIn").onchange = e => { photos = photos.concat([...e.target.files]).slice(0, 8); e.target.value = ""; renderThumbs(); };
-$("videoIn").onchange = e => { video = e.target.files[0] || null; e.target.value = ""; renderThumbs(); };
+$("photoIn").onchange = e => { photos = photos.concat([...e.target.files]).slice(0, 10); e.target.value = ""; renderThumbs(); };
+$("videoIn").onchange = e => { videos = videos.concat([...e.target.files]).slice(0, 4); e.target.value = ""; renderThumbs(); };
 
 function shrinkImage(file){        // phone photos are huge: resize to 1600px JPEG before uploading
   return new Promise(res => {
@@ -436,7 +603,7 @@ function renderScores(){
   const sc = scoresGet(), box = $("scores"); box.innerHTML = ""; const T = TYPES();
   Object.keys(T).forEach(k => {
     const row = document.createElement("div"); row.className = "score";
-    const l = document.createElement("span"); l.textContent = T[k];
+    const l = document.createElement("span"); l.className = "sl"; l.innerHTML = '<span class="em">' + (TYPE_EMO[k] || "") + "</span>"; l.appendChild(document.createTextNode(T[k]));
     const sel = document.createElement("select");
     [["0", t("sc0")], ["2", t("sc2")], ["-0.6", t("scm")]].forEach(([v, x]) => { const o = document.createElement("option"); o.value = v; o.textContent = x; sel.appendChild(o); });
     sel.value = String(sc[k] || 0);
@@ -456,16 +623,23 @@ function pickType(){
 /* ---------- settings ---------- */
 function loadForm(){
   const c = cfg();
-  $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = c.token || "";
+  $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = "";
   const o = store.get("opts", {});
   ["type","music","character","stylev","engine","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
   if (o.mode) setSeg("modeSeg", "mode", o.mode); if (o.voice) setSeg("voiceSeg", "voice", o.voice);
-  syncMode();
+  $("type").value = o.type || "rotate";
+  renderMaskState(); syncMode();
 }
+let tokEditing = false;
+function renderMaskState(){
+  const has = !!cfg().token && !tokEditing;
+  $("tokMask").style.display = has ? "flex" : "none"; $("token").style.display = has ? "none" : "";
+}
+$("tokChange").onclick = () => { tokEditing = true; renderMaskState(); $("token").focus(); };
 $("saveBtn").onclick = async () => {
-  const c = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() };
+  const c = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() || (tokEditing ? "" : cfg().token || "") };
   if (!c.owner || !c.repo || !c.token) return msg($("setupMsg"), t("fill3"), "bad");
-  store.set("cfg", c); msg($("setupMsg"), t("testing"));
+  store.set("cfg", c); tokEditing = false; $("token").value = ""; renderMaskState(); msg($("setupMsg"), t("testing"));
   try {
     const r = await gh(`/repos/${c.owner}/${c.repo}`); const b = await r.json().catch(() => ({}));
     if (!r.ok) return msg($("setupMsg"), errText(r, b), "bad");
@@ -476,50 +650,109 @@ $("saveBtn").onclick = async () => {
     refresh();
   } catch(e){ msg($("setupMsg"), t("net"), "bad"); }
 };
-$("clearBtn").onclick = () => { store.del("cfg"); store.del("history"); loadForm(); renderAll(); msg($("setupMsg"), t("cleared"), "ok"); };
+$("clearBtn").onclick = () => { store.del("cfg"); store.del("history"); store.del("pin"); tokEditing = false; loadForm(); renderAll(); msg($("setupMsg"), t("cleared"), "ok"); };
+
+/* ---------- PIN lock ---------- */
+async function sha(x){ try { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("av25:" + x)); return [...new Uint8Array(b)].map(v => v.toString(16).padStart(2, "0")).join(""); } catch(e){ return "p:" + x; } }
+const digits = s => s.replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+$("pinSave").onclick = async () => {
+  const p = digits($("pinNew").value.trim());
+  if (!/^\d{4,8}$/.test(p)) return msg($("pinMsg"), t("pin_bad"), "bad");
+  store.set("pin", await sha(p)); $("pinNew").value = ""; msg($("pinMsg"), t("pin_saved"), "ok");
+};
+$("pinOff").onclick = () => { store.del("pin"); $("pinNew").value = ""; msg($("pinMsg"), t("pin_removed"), "ok"); };
+$("pinIn").oninput = async () => {
+  const v = digits($("pinIn").value.trim()); if (v.length < 4) return;
+  if (await sha(v) === store.get("pin", "")) { $("lock").classList.remove("on"); $("pinIn").value = ""; $("pinErr").textContent = ""; }
+  else if (v.length >= 8) { $("pinErr").textContent = t("pin_wrong"); $("pinIn").value = ""; }
+};
+$("pinIn").onkeydown = async e => { if (e.key === "Enter") { const v = digits($("pinIn").value.trim()); if (await sha(v) === store.get("pin", "")) { $("lock").classList.remove("on"); $("pinIn").value = ""; } else { $("pinErr").textContent = t("pin_wrong"); $("pinIn").value = ""; } } };
+if (store.get("pin", "")) $("lock").classList.add("on");
 
 /* ---------- make a video ---------- */
-$("go").onclick = async () => {
+function plan(){
+  const out = seg.out, url = $("url").value.trim(), links = $("links").value.split(/\s+/).filter(Boolean), text = $("scriptText").value.trim();
+  const mode = (out === "voice") ? "content" : seg.mode;
+  return { out, url, links, text, mode };
+}
+function validate(p){
+  const { out, url, links, text, mode } = p, nm = photos.length + videos.length;
+  if (out === "script" && !text) return t("e_script");
+  if (out === "voice" && !text && !url && !nm && !links.length) return t("e_need");
+  if (out !== "voice" && !url && !nm && !links.length) return t("e_need");
+  if (url && !/^https?:\/\/\S+$/i.test(url)) return t("e_url");
+  if (links.some(l => !/^https?:\/\/\S+$/i.test(l))) return t("e_url");
+  const hasVideo = videos.length > 0 || links.some(l => /drive\.google\.com|\.(mp4|mov|webm|m4v)(\?|$)/i.test(l)) || !!url;
+  if (mode === "trim" && !hasVideo) return t("e_trim_vid");
+  const big = videos.find(v => v.size > MAX_UPLOAD); if (big) return t("e_big", big.name);
+  return "";
+}
+function openSheet(p){
+  const T = Object.assign({ rotate: t("s_rotate"), auto: t("s_auto") }, TYPES());
+  const rows = [];
+  const outName = { video: t("o_video"), voice: t("o_voice"), silent: t("o_silent"), script: t("o_script") }[p.out];
+  rows.push(["film", t("sk_out"), outName + (p.out === "voice" ? "" : " · " + t("m_" + p.mode))]);
+  if (p.out !== "voice" && p.mode === "content") rows.push(["wand", t("sk_style"), T[$("type").value] || ""]);
+  const src = [];
+  if (p.url) src.push(t("has_url")); if (photos.length) src.push(t("n_photos", photos.length)); if (videos.length) src.push(t("n_videos", videos.length)); if (p.links.length) src.push(t("n_links", p.links.length));
+  rows.push(["image", t("sk_src"), src.join(" · ") || t("none_")]);
+  rows.push(["doc", t("sk_script"), p.out === "silent" ? t("sk_nov") : (p.text ? t("sk_own") : t("sk_ai"))]);
+  if (p.out !== "silent" && p.mode !== "trim") rows.push(["mic", t("sk_voice"), seg.voice === "male" ? t("v_male") : t("v_female")]);
+  if (p.out !== "voice" && p.mode !== "trim") {
+    const sel = id => { const e = $(id); return e.options[e.selectedIndex].textContent; };
+    rows.push(["user", t("sk_char"), sel("character")]); rows.push(["music", t("sk_music"), sel("music")]);
+  }
+  if ($("name").value.trim()) rows.push(["box", t("sk_name"), $("name").value.trim()]);
+  $("shRows").innerHTML = "";
+  rows.forEach(([i, k, v]) => { const r = document.createElement("div"); r.className = "r"; r.innerHTML = ic(i);
+    const w = document.createElement("div"); const kk = document.createElement("div"); kk.className = "k"; kk.textContent = k; const vv = document.createElement("div"); vv.className = "v"; vv.textContent = v; w.append(kk, vv); r.appendChild(w); $("shRows").appendChild(r); });
+  $("shEst").textContent = t(p.out === "voice" ? "sh_est_v" : "sh_est");
+  $("scrim").classList.add("on"); $("sheet").classList.add("on");
+}
+function closeSheet(){ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); }
+$("scrim").onclick = closeSheet; $("shNo").onclick = closeSheet;
+$("go").onclick = () => {
   if (!ready()) { tab("set"); return msg($("setupMsg"), t("e_setup1"), "bad"); }
-  const url = $("url").value.trim();
-  const links = $("links").value.split(/\s+/).filter(Boolean);
-  if (!url && !photos.length && !video && !links.length) return msg($("goMsg"), t("e_need"), "bad");
-  if (url && !/^https?:\/\/\S+$/i.test(url)) return msg($("goMsg"), t("e_url"), "bad");
-  if (links.some(l => !/^https?:\/\/\S+$/i.test(l))) return msg($("goMsg"), t("e_url"), "bad");
-  const mode = seg.mode;
-  const hasVideo = !!video || links.some(l => /drive\.google\.com|\.(mp4|mov|webm|m4v)(\?|$)/i.test(l)) || !!url;
-  if (mode === "trim" && !hasVideo) return msg($("goMsg"), t("e_trim_vid"), "bad");
+  const p = plan(), err = validate(p); if (err) return msg($("goMsg"), err, "bad");
+  msg($("goMsg"), ""); openSheet(p);
+};
+$("shYes").onclick = () => { closeSheet(); makeVideo(); };
+async function makeVideo(){
+  const P = plan(), url = P.url, links = P.links, mode = P.mode, outKind = P.out;
   let host = ""; try { host = new URL(url).hostname; } catch(e){}
   if (BAD_HOSTS.test(host) && !confirm(t("e_bad_host"))) return;
-  if (video && video.size > MAX_UPLOAD) return msg($("goMsg"), t("e_big", video.name), "bad");
-
   const opts = { mode, voice: seg.voice };
   ["type","music","character","stylev","engine","theme"].forEach(k => opts[k] = $(k).value); store.set("opts", opts);
   let type = "";
-  if (mode === "content") type = opts.type === "rotate" ? pickType() : (opts.type === "auto" ? "" : opts.type);
+  if (mode === "content" && outKind !== "voice") type = opts.type === "rotate" ? pickType() : (opts.type === "auto" ? "" : opts.type);
   const extra = [];
+  if (outKind === "voice") extra.push("out=voice"); else if (outKind === "silent") extra.push("out=silent"); else if (outKind === "script") extra.push("out=script");
   if (type) extra.push("type=" + type);
   [["style","stylev"],["engine","engine"],["music","music"],["character","character"],["theme","theme"]].forEach(([k, id]) => { if (opts[id] && opts[id] !== "auto" && mode !== "trim") extra.push(k + "=" + opts[id]); });
   if (mode === "content" && !type) { const rec = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type); if (rec.length) extra.push("avoid=" + rec.join(",")); }
 
-  const uploads = photos.length + (video ? 1 : 0);
+  const hasText = !!P.text && (outKind === "voice" || outKind === "script");
+  const uploads = photos.length + videos.length + (hasText ? 1 : 0);
   const d = new Date(), pad = n => String(n).padStart(2, "0");
   const stamp = d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());
   let job = slug(url) || slug($("name").value) || "video";
-  if (uploads) job = (slug(url) || slug($("name").value) || "up") + "-" + stamp;
+  if (uploads || hasText) job = (slug(url) || slug($("name").value) || "up") + "-" + stamp;
 
   $("go").disabled = true;
   try {
     const c = cfg();
     if (uploads) {
       let i = 0;
-      const files = photos.map(f => ({ f, kind: "img" })).concat(video ? [{ f: video, kind: "vid" }] : []);
+      const files = photos.map(f => ({ f, kind: "img" })).concat(videos.map(f => ({ f, kind: "vid" })));
+      if (hasText) { i++; msg($("goMsg"), t("up", i, uploads)); const rt = await putFile(job, "script.txt", new Blob([P.text], { type: "text/plain" }));
+        if (!rt.ok) { const b = await rt.json().catch(() => ({})); msg($("goMsg"), (rt.status === 403 || rt.status === 404) ? t("e_perm") : errText(rt, b), "bad"); $("go").disabled = false; return; } }
+      let n = 0;
       for (const it of files) {
-        i++; msg($("goMsg"), t("up", i, uploads));
+        i++; n++; msg($("goMsg"), t("up", i, uploads));
         const isImg = it.kind === "img";
         const blob = isImg ? await shrinkImage(it.f) : it.f;
         const ext = isImg ? ".jpg" : ((it.f.name.match(/\.(mp4|mov|webm|m4v)$/i) || [".mp4"])[0].toLowerCase());
-        const r = await putFile(job, "up_" + String(i).padStart(2, "0") + ext, blob);
+        const r = await putFile(job, "up_" + String(n).padStart(2, "0") + ext, blob);
         if (!r.ok) {
           const b = await r.json().catch(() => ({}));
           msg($("goMsg"), (r.status === 403 || r.status === 404) ? t("e_perm") : errText(r, b), "bad"); $("go").disabled = false; return;
@@ -531,9 +764,9 @@ $("go").onclick = async () => {
     const r = await gh(`/repos/${c.owner}/${c.repo}/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: store.get("branch", "main"), inputs }) });
     if (r.status === 204) {
-      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now(), type, mode, job }); store.set("history", h.slice(0, 40));
+      const h = store.get("history", []); h.unshift({ url, name: inputs.product_name, t: Date.now(), type, mode, job, out: outKind }); store.set("history", h.slice(0, 40));
       msg($("goMsg"), t("started") + (type ? t("style_is", TYPES()[type]) : ""), "ok");
-      $("url").value = ""; $("name").value = ""; $("links").value = ""; photos = []; video = null; renderThumbs();
+      $("url").value = ""; $("name").value = ""; $("links").value = ""; $("scriptText").value = ""; scrUpdate(); photos = []; videos = []; renderThumbs();
       setTimeout(() => { tab("run"); refresh(); }, 700); setTimeout(refresh, 5000);
     } else { const b = await r.json().catch(() => ({})); msg($("goMsg"), errText(r, b), "bad"); }
   } catch(e){ msg($("goMsg"), t("net"), "bad"); }
@@ -552,7 +785,8 @@ async function loadVids(){
     if (!r.ok) { vidsLoaded = true; vids = null; renderVids(errText(r, {})); return; }
     const list = await r.json();
     const jsons = {}; list.filter(f => /\.json$/.test(f.name)).forEach(f => jsons[f.name.replace(/\.json$/, "")] = f);
-    vids = list.filter(f => /\.mp4$/.test(f.name)).map(f => ({ name: f.name, size: f.size, path: f.path, json: jsons[f.name.replace(/\.mp4$/, "")] })).sort((a, b) => b.name.localeCompare(a.name, "en", { numeric: true }));
+    vids = list.filter(f => /\.(mp4|mp3)$/.test(f.name)).map(f => ({ name: f.name, size: f.size, path: f.path, audio: /\.mp3$/.test(f.name), json: jsons[f.name.replace(/\.(mp4|mp3)$/, "")] }))
+      .sort((a, b) => { const da = vidDate(a.name), db = vidDate(b.name); return (db ? db.getTime() : 0) - (da ? da.getTime() : 0) || b.name.localeCompare(a.name); });
     vidsLoaded = true; renderVids();
   } catch(e){ /* offline */ }
 }
@@ -569,24 +803,25 @@ function saveBlob(blob, name){
 function vidCard(v){
   const el = document.createElement("div"); el.className = "run";
   const row = document.createElement("div"); row.className = "vid";
-  row.innerHTML = '<span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>';
+  row.innerHTML = '<span class="ico">' + ic(v.audio ? "mic" : "film") + '</span>';
   const inn = document.createElement("div"); inn.className = "in";
-  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = v.name.replace(/_\d{8}-\d{6}\.mp4$/, "").replace(/\.mp4$/, "");
+  const nm = document.createElement("div"); nm.className = "nm"; nm.textContent = v.name.replace(/_\d{8}-\d{6}\.(mp4|mp3)$/, "").replace(/\.(mp4|mp3)$/, "").replace(/_(silent|voice)$/, "");
+  if (/_silent_\d/.test(v.name) || /_voice_\d/.test(v.name) || v.audio) { const tg = document.createElement("span"); tg.className = "vtag"; tg.textContent = v.audio ? t("tag_voice") : t("tag_silent"); nm.appendChild(tg); }
   const d = vidDate(v.name), meta = document.createElement("div"); meta.className = "meta";
-  meta.textContent = (d ? ago(d.toISOString()) + " · " : "") + t("mb", (v.size / 1048576).toFixed(1));
+  meta.textContent = (d ? d.toLocaleString(lang === "bn" ? "bn-BD" : "en-GB", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " · " + ago(d.toISOString()) + " · " : "") + t("mb", (v.size / 1048576).toFixed(1));
   inn.append(nm, meta); row.appendChild(inn); el.appendChild(row);
   const acts = document.createElement("div"); acts.className = "vacts"; el.appendChild(acts);
   const st = document.createElement("div"); st.className = "msg"; st.style.margin = "8px 0 0"; el.appendChild(st);
   let cache = null;
   const get = async () => { if (!cache) { msg(st, t("loading")); cache = await fetchRaw(v.path); msg(st, ""); } return cache; };
-  const mk = (txt, pri, fn) => { const b = document.createElement("button"); b.className = "btn" + (pri ? " pri" : ""); b.textContent = txt;
+  const mk = (txt, pri, fn, icn) => { const b = document.createElement("button"); b.className = "btn" + (pri ? " pri" : ""); b.innerHTML = ic(icn || "play"); b.appendChild(document.createTextNode(" " + txt));
     b.onclick = async () => { b.disabled = true; try { await fn(); } catch(e){ msg(st, t("vid_err"), "bad"); } b.disabled = false; }; acts.appendChild(b); };
-  mk(t("play"), true, async () => { const b = await get(); const pv = $("pv"); pv.src = URL.createObjectURL(b); $("player").classList.add("on"); pv.play().catch(() => {}); });
-  mk(t("dl"), false, async () => { const b = await get(); saveBlob(b, v.name); msg(st, t("dl_done"), "ok"); });
+  mk(t("play"), true, async () => { const b = await get(); const pv = $("pv"); pv.src = URL.createObjectURL(b); $("player").classList.add("on"); pv.play().catch(() => {}); }, "play");
+  mk(t("dl"), false, async () => { const b = await get(); saveBlob(b, v.name); msg(st, t("dl_done"), "ok"); }, "download");
   if (navigator.share && navigator.canShare) mk(t("share"), false, async () => {
-    const b = await get(); const f = new File([b], v.name, { type: "video/mp4" });
-    if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else saveBlob(b, v.name); });
-  if (v.json) mk(t("info"), false, async () => { const b = await fetchRaw(v.json.path); saveBlob(b, v.json.name); });
+    const b = await get(); const f = new File([b], v.name, { type: v.audio ? "audio/mpeg" : "video/mp4" });
+    if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else saveBlob(b, v.name); }, "share");
+  if (v.json) mk(t("info"), false, async () => { const b = await fetchRaw(v.json.path); saveBlob(b, v.json.name); }, "info");
   return el;
 }
 function renderVids(err){
@@ -640,7 +875,7 @@ function runCard(run, groups, full){
   const left = document.createElement("div");
   const ttl = document.createElement("div"); ttl.className = "ttl";
   ttl.textContent = h ? (h.name || (h.url ? h.url.replace(/^https?:\/\//, "") : h.job)) : t("video_n", run.run_number);
-  if (h && (h.type || h.mode !== "content")) { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = h.type ? TYPES()[h.type] : (h.mode === "trim" ? t("tag_trim") : t("tag_ad")); ttl.appendChild(tg); }
+  if (h && (h.type || h.mode !== "content" || h.out === "voice")) { const tg = document.createElement("span"); tg.className = "tag"; tg.textContent = h.type ? TYPES()[h.type] : (h.out === "voice" ? t("tag_voice") : h.mode === "trim" ? t("tag_trim") : t("tag_ad")); ttl.appendChild(tg); }
   const meta = document.createElement("div"); meta.className = "meta"; meta.textContent = ago(run.created_at);
   left.append(ttl, meta);
   const right = document.createElement("div"); right.style.textAlign = "right";
@@ -707,7 +942,7 @@ async function refresh(){
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-loadForm(); applyLang(); refresh();
+hydrateIcons(); loadForm(); applyLang(); refresh();
 </script>
 </body>
 </html>
