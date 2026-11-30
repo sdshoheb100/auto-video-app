@@ -234,6 +234,12 @@ label.f svg.i{width:15px;height:15px;color:var(--brand)}
         <div><label class="f lbl" for="chartype"><span data-ic="user"></span><span data-t="ctype"></span></label>
           <select id="chartype"><option value="auto" data-t="auto"></option><option value="anim" data-t="ct_anim"></option><option value="real" data-t="ct_real"></option></select></div>
       </div>
+      <div class="row2" style="margin-top:8px">
+        <div><label class="f lbl" for="ai"><span data-ic="wand"></span><span data-t="ai_sw"></span></label>
+          <select id="ai"><option value="off" data-t="ai_off"></option><option value="on" data-t="ai_on"></option></select></div>
+        <div><label class="f lbl" for="aiclips"><span data-ic="play"></span><span data-t="ai_n"></span></label>
+          <select id="aiclips"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+      </div>
       <details id="moreBox" style="margin-top:8px">
         <summary><span data-ic="more"></span> <span data-t="more"></span></summary>
         <div id="contentOpts">
@@ -295,6 +301,13 @@ label.f svg.i{width:15px;height:15px;color:var(--brand)}
   <!-- SETTINGS -->
   <section class="page" id="p-set">
     <h2 style="margin:6px 0 12px;font-size:20px" data-t="tab_set"></h2>
+    <div class="card" style="margin-bottom:12px">
+      <h3 style="margin:0 0 6px;font-size:16px" data-t="ai_t"></h3>
+      <p class="hint" style="margin:0 0 8px" data-t="ai_h"></p>
+      <p class="hint" style="margin:0 0 6px" data-t="ai_k1"></p>
+      <p class="hint" style="margin:0 0 6px" data-t="ai_k2"></p>
+      <p class="hint" style="margin:0" data-t="ai_k3"></p>
+    </div>
     <div class="card">
       <label class="f lbl" for="owner"><span data-ic="user"></span><span data-t="owner"></span></label>
       <input id="owner" autocapitalize="off" autocomplete="off" data-ph="owner_ph">
@@ -358,7 +371,7 @@ const store = {
 };
 const API = window.GH_API || "https://api.github.com";
 const WORKFLOW = "make-video.yml";
-const APP_VER = "2.6";
+const APP_VER = "2.7";
 const MAX_UPLOAD = 24 * 1024 * 1024;
 
 /* ---------- icons ---------- */
@@ -420,7 +433,7 @@ const L = {
   more:"আরও অপশন (সাধারণত লাগবে না)", music:"মিউজিক", char:"ক্যারেক্টার", look:"স্টাইল", engine:"ভয়েস ইঞ্জিন", theme:"রঙের থিম",
   auto:"অটো", off:"বন্ধ", c_always:"সবসময় (ক্যারেক্টার অটো)", c_robot:"রোবট", c_girl:"মেয়ে (নীল শার্ট)", c_boy:"ছেলে", c_green:"সবুজ ড্রেস", c_school:"স্কুল ড্রেস", c_off:"কখনো না", l_motion:"মোশন গ্রাফিক্স", l_classic:"ক্লাসিক",
   e_gemini:"জেমিনি (আবেগসহ)", e_edge:"মাইক্রোসফট", t_frost:"ফ্রস্ট (হালকা নীল)", t_gold:"গোল্ড (গাঢ়)", t_vivid:"ভিভিড (রঙিন)", t_warm:"উষ্ণ (কমলা)",
-  make:"ভিডিও বানাও", tab_new:"নতুন", tab_auto:"অটো", l_intro:"ক্যারেক্টার ইন্ট্রো", l_auto:"অটো (পালা করে)", ctype:"ক্যারেক্টারের ধরন", ct_anim:"অ্যানিমেশন", ct_real:"বাস্তব মানুষ", cutout:"পণ্যের কাট-আউট", auto_h:"লিংক আর সময় ঠিক করুন; নির্ধারিত সময়ে ভিডিও নিজে নিজে বানাবে।", slot_add:"+ নতুন সময়", slot_save:"সেভ করুন", slot_time:"সময়", slot_links:"স্টোরের লিংক (প্রতি লাইনে একটি)", slot_on:"চালু", slot_del:"মুছুন", slot_saved:"সেভ হয়েছে ✓", slot_none:"কোনো সময় নেই।", slot_need:"সময় আর অন্তত একটি লিংক দিন।", slot_err:"সেভ হয়নি", auto_note:"ঘণ্টায় একবার চেক হয়, তাই ভিডিও নির্ধারিত সময়ের ৫–৭০ মিনিটের মধ্যে শুরু হতে পারে। শুধু নিজের স্টোরের লিংক দিন।", tab_run:"চলমান", tab_his:"ইতিহাস", tab_set:"সেটিং",
+  make:"ভিডিও বানাও", tab_new:"নতুন", ai_sw:"এআই ভিডিও ক্লিপ", ai_off:"বন্ধ (শুধু নিজের ইঞ্জিন)", ai_on:"চালু (ব্যর্থ হলে নিজে থেকে ইঞ্জিনে)", ai_n:"এআই ক্লিপ কয়টা", ai_t:"এআই ভিডিও (Agnes)", ai_h:"চালু থাকলে পণ্যের আসল ছবি থেকে ছোট এআই ক্লিপ বানাতে চেষ্টা হয়। কী না থাকলে, ব্যস্ত থাকলে বা ক্লিপে পণ্যের রং বদলে গেলে ক্লিপ বাদ যায় আর ভিডিও পুরনো ইঞ্জিনেই হয়। শুধু স্টোর-লিংক থেকে আনা ছবি এআইয়ে যায়; আপলোড করা ছবি যায় না।", ai_k1:"কী রাখার জায়গা: GitHub রিপো → Settings → Secrets and variables → Actions → New repository secret।", ai_k2:"নাম: AGNES_API_KEYS। মান: আপনার কী (একাধিক হলে কমা দিয়ে আলাদা)। কী অ্যাপে বা পাবলিক রিপোতে রাখবেন না।", ai_k3:"সতর্কতা: Agnes ডক বলছে একই ধরনের একাধিক কী একই লিমিট-পুল ভাগ করে, আর ফ্রি ভিডিও লিমিট মিনিটে ১টা। তাই বেশি কী দিলে লিমিট বাড়ে না।", tab_auto:"অটো", l_intro:"ক্যারেক্টার ইন্ট্রো", l_auto:"অটো (পালা করে)", ctype:"ক্যারেক্টারের ধরন", ct_anim:"অ্যানিমেশন", ct_real:"বাস্তব মানুষ", cutout:"পণ্যের কাট-আউট", auto_h:"লিংক আর সময় ঠিক করুন; নির্ধারিত সময়ে ভিডিও নিজে নিজে বানাবে।", slot_add:"+ নতুন সময়", slot_save:"সেভ করুন", slot_time:"সময়", slot_links:"স্টোরের লিংক (প্রতি লাইনে একটি)", slot_on:"চালু", slot_del:"মুছুন", slot_saved:"সেভ হয়েছে ✓", slot_none:"কোনো সময় নেই।", slot_need:"সময় আর অন্তত একটি লিংক দিন।", slot_err:"সেভ হয়নি", auto_note:"ঘণ্টায় একবার চেক হয়, তাই ভিডিও নির্ধারিত সময়ের ৫–৭০ মিনিটের মধ্যে শুরু হতে পারে। শুধু নিজের স্টোরের লিংক দিন।", tab_run:"চলমান", tab_his:"ইতিহাস", tab_set:"সেটিং",
   scores_t:"পেজের ফল জানান (কোন ধরন ভালো চলল)", scores_h:"সপ্তাহ শেষে ফেসবুক ইনসাইট দেখে বলুন। 'ঘুরিয়ে বাছুক' অপশনে অ্যাপ ভালো-চলা ধরন বেশি বানাবে। তথ্য শুধু এই ফোনে থাকে।",
   sc0:"জানি না / সাধারণ", sc2:"ভালো চলেছে", scm:"কম চলেছে",
   history_h:"ভিডিও তৈরি হতে সাধারণত ২–৫ মিনিট লাগে। শেষ হলে এখানে 'আমার ভিডিও'-তে আসে (শেষ ১৫টা থাকে), আর Google Drive সেট করা থাকলে সেখানেও যায়।",
@@ -461,7 +474,7 @@ const L = {
   more:"More options (usually not needed)", music:"Music", char:"Character", look:"Look", engine:"Voice engine", theme:"Colour theme",
   auto:"Auto", off:"Off", c_always:"Always (auto character)", c_robot:"Robot", c_girl:"Girl (blue shirt)", c_boy:"Boy", c_green:"Green dress", c_school:"School uniform", c_off:"Never", l_motion:"Motion graphics", l_classic:"Classic",
   e_gemini:"Gemini (with emotion)", e_edge:"Microsoft", t_frost:"Frost (light blue)", t_gold:"Gold (dark)", t_vivid:"Vivid (colourful)", t_warm:"Warm (orange)",
-  make:"Make video", tab_new:"New", tab_auto:"Auto", l_intro:"Character intro", l_auto:"Auto (alternate)", ctype:"Character type", ct_anim:"Animated", ct_real:"Real person", cutout:"Product cut-out", auto_h:"Set links and times; videos are made by themselves at those times.", slot_add:"+ New time", slot_save:"Save", slot_time:"Time", slot_links:"Store links (one per line)", slot_on:"On", slot_del:"Delete", slot_saved:"Saved ✓", slot_none:"No times yet.", slot_need:"Give a time and at least one link.", slot_err:"Not saved", auto_note:"It is checked once an hour, so a video may start 5-70 minutes after the set time. Use links of your own stores only.", tab_run:"Running", tab_his:"History", tab_set:"Settings",
+  make:"Make video", tab_new:"New", ai_sw:"AI video clips", ai_off:"Off (own engine only)", ai_on:"On (falls back to own engine)", ai_n:"AI clips", ai_t:"AI video (Agnes)", ai_h:"When on, short AI clips are tried from the real product photos. With no key, when busy, or if the product colours change, the clip is dropped and the video is made by the normal engine. Only photos taken from a store link go to the AI; uploaded photos do not.", ai_k1:"Where to keep the key: GitHub repo → Settings → Secrets and variables → Actions → New repository secret.", ai_k2:"Name: AGNES_API_KEYS. Value: your key (comma separated if several). Never keep keys in the app or a public repo.", ai_k3:"Note: Agnes docs say keys of the same type share one limit pool and free video limit is 1 request/minute, so more keys do not raise the limit.", tab_auto:"Auto", l_intro:"Character intro", l_auto:"Auto (alternate)", ctype:"Character type", ct_anim:"Animated", ct_real:"Real person", cutout:"Product cut-out", auto_h:"Set links and times; videos are made by themselves at those times.", slot_add:"+ New time", slot_save:"Save", slot_time:"Time", slot_links:"Store links (one per line)", slot_on:"On", slot_del:"Delete", slot_saved:"Saved ✓", slot_none:"No times yet.", slot_need:"Give a time and at least one link.", slot_err:"Not saved", auto_note:"It is checked once an hour, so a video may start 5-70 minutes after the set time. Use links of your own stores only.", tab_run:"Running", tab_his:"History", tab_set:"Settings",
   scores_t:"Tell how your page did (which style worked)", scores_h:"Check Facebook Insights at week end and tell the app. 'Let the app rotate' then makes the styles that worked more often. Stored only on this phone.",
   sc0:"Don't know / normal", sc2:"Worked well", scm:"Worked less",
   history_h:"A video usually takes 2–5 minutes. When done it appears under 'My videos' (the latest 15 are kept), and goes to Google Drive too if set up.",
@@ -640,7 +653,7 @@ function pickType(){
 
 /* ---------- auto schedule (schedule.json in the repo) ---------- */
 let SLOTS = [], SLOT_SHA = null;
-function slotNew(){ return { id: "s" + Date.now().toString(36), time: "08:00", on: true, links: [], mode: "content", voice: "female", style: "auto", chartype: "auto" }; }
+function slotNew(){ return { ai: "off", id: "s" + Date.now().toString(36), time: "08:00", on: true, links: [], mode: "content", voice: "female", style: "auto", chartype: "auto" }; }
 function selHtml(opts, val){ return opts.map(([v, k]) => '<option value="' + v + '"' + (v === val ? " selected" : "") + ">" + t(k) + "</option>").join(""); }
 function renderSlots(){
   const box = $("slots"); box.innerHTML = "";
@@ -651,7 +664,7 @@ function renderSlots(){
       + '<div><label class="f lbl">' + t("slot_on") + '</label><select data-k="on"><option value="1">' + t("slot_on") + '</option><option value="0">' + t("off") + '</option></select></div></div>'
       + '<label class="f lbl" style="margin-top:8px">' + t("slot_links") + '</label><textarea data-k="links" style="min-height:70px" placeholder="https://..."></textarea>'
       + '<div class="row2" style="margin-top:8px"><div><select data-k="mode">' + selHtml([["content", "m_content"], ["ad", "m_ad"]], s.mode) + '</select></div><div><select data-k="style">' + selHtml([["auto", "l_auto"], ["motion", "l_motion"], ["intro", "l_intro"]], s.style) + '</select></div></div>'
-      + '<div class="row2" style="margin-top:8px"><div><select data-k="chartype">' + selHtml([["auto", "ctype"], ["anim", "ct_anim"], ["real", "ct_real"]], s.chartype) + '</select></div><div><select data-k="voice">' + selHtml([["female", "v_female"], ["male", "v_male"]], s.voice) + '</select></div></div>'
+      + '<div class="row2" style="margin-top:8px"><div><select data-k="ai">' + selHtml([["off", "ai_off"], ["on", "ai_on"]], s.ai || "off") + '</select></div><div><select data-k="chartype">' + selHtml([["auto", "ctype"], ["anim", "ct_anim"], ["real", "ct_real"]], s.chartype) + '</select></div><div><select data-k="voice">' + selHtml([["female", "v_female"], ["male", "v_male"]], s.voice) + '</select></div></div>'
       + '<button class="btn" type="button" style="margin-top:8px" data-del="1">' + t("slot_del") + '</button>';
     c.querySelector('[data-k="time"]').value = s.time; c.querySelector('[data-k="on"]').value = s.on ? "1" : "0"; c.querySelector('[data-k="links"]').value = (s.links || []).join("\n");
     c.querySelectorAll("[data-k]").forEach(el => el.onchange = el.oninput = () => {
@@ -689,7 +702,7 @@ function loadForm(){
   const c = cfg();
   $("owner").value = c.owner || ""; $("repo").value = c.repo || "auto-video"; $("token").value = "";
   const o = store.get("opts", {});
-  ["type","music","character","stylev","chartype","cutout","engine","theme"].forEach(k => { if (o[k]) $(k).value = o[k]; });
+  ["type","music","character","stylev","chartype","cutout","engine","theme","ai","aiclips"].forEach(k => { if (o[k]) $(k).value = o[k]; });
   if (o.mode) setSeg("modeSeg", "mode", o.mode); if (o.voice) setSeg("voiceSeg", "voice", o.voice);
   $("type").value = o.type || "rotate";
   renderMaskState(); syncMode();
@@ -786,13 +799,14 @@ async function makeVideo(){
   let host = ""; try { host = new URL(url).hostname; } catch(e){}
   if (BAD_HOSTS.test(host) && !confirm(t("e_bad_host"))) return;
   const opts = { mode, voice: seg.voice };
-  ["type","music","character","stylev","chartype","cutout","engine","theme"].forEach(k => opts[k] = $(k).value); store.set("opts", opts);
+  ["type","music","character","stylev","chartype","cutout","engine","theme","ai","aiclips"].forEach(k => opts[k] = $(k).value); store.set("opts", opts);
   let type = "";
   if (mode === "content" && outKind !== "voice") type = opts.type === "rotate" ? pickType() : (opts.type === "auto" ? "" : opts.type);
   const extra = [];
   if (outKind === "voice") extra.push("out=voice"); else if (outKind === "silent") extra.push("out=silent"); else if (outKind === "script") extra.push("out=script");
   if (type) extra.push("type=" + type);
-  [["style","stylev"],["chartype","chartype"],["cutout","cutout"],["engine","engine"],["music","music"],["character","character"],["theme","theme"]].forEach(([k, id]) => { if (opts[id] && opts[id] !== "auto" && mode !== "trim") extra.push(k + "=" + opts[id]); });
+  [["style","stylev"],["chartype","chartype"],["cutout","cutout"],["ai","ai"],["engine","engine"],["music","music"],["character","character"],["theme","theme"]].forEach(([k, id]) => { if (opts[id] && opts[id] !== "auto" && mode !== "trim") extra.push(k + "=" + opts[id]); });
+  if (opts.ai === "on" && mode !== "trim") extra.push("aiclips=" + opts.aiclips);
   if (mode === "content" && !type) { const rec = store.get("history", []).filter(h => h.type).slice(0, 2).map(h => h.type); if (rec.length) extra.push("avoid=" + rec.join(",")); }
 
   const hasText = !!P.text && (outKind === "voice" || outKind === "script");
